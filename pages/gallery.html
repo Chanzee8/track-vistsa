@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1B3B2B">
+  <meta name="description" content="Explore Track Vista's Himachal Pradesh photo and video gallery, featuring mountain trails, camps, stays and scenic drives.">
+  <title>Himachal Photo &amp; Video Gallery | Track Vista</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-service="gallery">
+  <div class="preloader" aria-hidden="true">
+    <svg viewBox="0 0 160 70"><path d="M5 61 48 13l25 27 15-17 67 38M5 61h150M48 13l10 20 15 7" /></svg>
+    <span>Finding the trail</span>
+  </div>
+  <div id="site-header"></div>
+  <main>
+    <section class="detail-hero gallery-page-hero" aria-labelledby="gallery-title">
+      <div class="detail-hero-image" aria-hidden="true" style="background-image:linear-gradient(90deg,#091c13c9,#091c1360 55%,#091c131c),linear-gradient(0deg,#091c13b8,transparent 58%),url('../assets/images/himachal/himachal-12.jpg')"></div>
+      <div class="detail-hero-content">
+        <p class="eyebrow">Track Vista · Himachal Pradesh</p>
+        <h1 id="gallery-title">Mountain days,<br><em>frame by frame.</em></h1>
+        <p>Browse 45 Himachal photographs and 12 short field videos—trails, camps, mountain views and the roads between them.</p>
+        <a class="button button-amber" href="#gallery-library">Explore the gallery <span aria-hidden="true">↓</span></a>
+      </div>
+    </section>
+    <section class="social-section section-pad" id="gallery-library">
+      <div class="wrap">
+        <div class="social-heading reveal">
+          <div><p class="eyebrow">Field notes in frames</p><h2>Himachal, <em>as it stays with you.</em></h2></div>
+          <a class="social-follow" href="https://instagram.com/track_vista" target="_blank" rel="noopener noreferrer" aria-label="Follow Track Vista on Instagram">@track_vista <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="gallery-filters reveal" role="group" aria-label="Filter gallery">
+          <button class="gallery-filter is-active" type="button" data-filter="all" aria-pressed="true">All</button>
+          <button class="gallery-filter" type="button" data-filter="videos" aria-pressed="false">Videos &amp; Reels</button>
+          <button class="gallery-filter" type="button" data-filter="treks" aria-pressed="false">Treks &amp; Summits</button>
+          <button class="gallery-filter" type="button" data-filter="stays" aria-pressed="false">Camps &amp; Stays</button>
+          <button class="gallery-filter" type="button" data-filter="drives" aria-pressed="false">Scenic Drives</button>
+        </div>
+        <div class="media-gallery" id="media-gallery"></div>
+        <a class="button button-dark gallery-instagram-cta" href="https://instagram.com/track_vista" target="_blank" rel="noopener noreferrer">Watch More Reels on @track_vista <span aria-hidden="true">↗</span></a>
+        <p class="image-disclaimer">Photos and field clips are from Himachal Pradesh. Exact locations are not identified where they were not supplied.</p>
+      </div>
+    </section>
+  </main>
+  <div id="site-footer"></div>
+  <dialog class="gallery-lightbox" id="gallery-lightbox" aria-label="Himachal media viewer">
+    <div class="gallery-lightbox-inner">
+      <div class="gallery-lightbox-controls">
+        <button class="gallery-sound-toggle" id="gallery-sound-toggle" type="button" aria-pressed="false" hidden>Turn sound on</button>
+        <button class="gallery-lightbox-close" type="button" aria-label="Close media viewer">Close <span aria-hidden="true">×</span></button>
+      </div>
+      <figure class="gallery-lightbox-figure">
+        <img class="gallery-lightbox-image" id="gallery-lightbox-image" alt="" hidden>
+        <video class="gallery-lightbox-video" id="gallery-lightbox-video" controls playsinline preload="none" hidden></video>
+        <figcaption class="gallery-lightbox-caption" id="gallery-lightbox-caption"></figcaption>
+      </figure>
+    </div>
+  </dialog>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="../js/main.js" defer></script>
+</body>
+</html>
