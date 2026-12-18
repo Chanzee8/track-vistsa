@@ -91,7 +91,7 @@ a {
     gap: 0.75rem;
     background: var(--forest-deep);
     color: #fff;
-    transition: opacity 0.4s ease, visibility 0.4s ease;
+    transition: opacity 0.35s ease, visibility 0.35s ease;
 }
 
     .preloader svg {
@@ -109,7 +109,7 @@ a {
         pointer-events: none;
     }
 
-/* Header & Navigation */
+/* Header */
 .site-header {
     position: fixed;
     top: 0;
@@ -123,8 +123,7 @@ a {
     transition: background 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
 }
 
-    .site-header.is-scrolled,
-    .site-header.header-solid {
+    .site-header.is-scrolled, .site-header.header-solid {
         background: rgba(248, 250, 249, 0.94);
         -webkit-backdrop-filter: blur(12px);
         backdrop-filter: blur(12px);
@@ -188,7 +187,7 @@ a {
     font-size: 0.95rem;
     cursor: pointer;
     border: 1px solid transparent;
-    transition: transform 0.15s ease, background 0.2s ease, opacity 0.2s ease;
+    transition: transform 0.15s ease, background 0.2s ease;
 }
 
     .button:hover {
@@ -200,24 +199,36 @@ a {
     color: #16241D;
 }
 
-    .button-amber:hover {
-        background: var(--amber-hover);
-        color: #fff;
-    }
-
 .button-dark {
     background: var(--forest);
     color: #fff;
 }
 
-    .button-dark:hover {
-        background: var(--forest-deep);
-    }
+.button-light {
+    background: #fff;
+    color: var(--forest);
+}
+
+.button-outline {
+    border-color: var(--border);
+    color: var(--text);
+    background: transparent;
+}
+
+.text-link {
+    color: var(--amber);
+    font-weight: 700;
+}
+
+.text-link-light {
+    color: #fff;
+    border-color: rgba(255,255,255,0.65);
+}
 
 /* Hero */
 .hero, .detail-hero {
     position: relative;
-    min-height: 78vh;
+    min-height: 82vh;
     display: flex;
     align-items: flex-end;
     padding: 7rem 0 4rem;
@@ -229,7 +240,7 @@ a {
     min-height: 54vh;
 }
 
-.hero-bg, .detail-hero-image {
+.hero-photo, .detail-hero-image {
     position: absolute;
     inset: 0;
     background-size: cover;
@@ -239,21 +250,84 @@ a {
 
 .hero-content, .detail-hero-content {
     position: relative;
-    z-index: 1;
-    max-width: 680px;
+    z-index: 2;
+    width: 100%;
 }
 
-    .hero-content p, .detail-hero-content p {
-        color: rgba(255,255,255,0.88);
-        font-size: 1.05rem;
+.hero-home .hero-content {
+    display: grid;
+    grid-template-columns: 1.25fr 0.85fr;
+    gap: 2rem;
+    align-items: end;
+}
+
+.hero-copy p, .detail-hero-content p {
+    color: rgba(255,255,255,0.88);
+    font-size: 1.05rem;
+}
+
+.hero-actions, .cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    margin-top: 1.25rem;
+}
+
+.glass-panel {
+    background: rgba(14, 35, 24, 0.65);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(255,255,255,0.18);
+    border-radius: var(--radius);
+    padding: 1.4rem;
+    color: #fff;
+}
+
+.quick-picks {
+    display: grid;
+    gap: 0.5rem;
+    margin: 0.9rem 0;
+}
+
+    .quick-picks a {
+        display: flex;
+        justify-content: space-between;
+        padding: 0.6rem 0.8rem;
+        border-radius: 10px;
+        background: rgba(255,255,255,0.08);
+        font-weight: 600;
     }
 
-/* Custom Trail Art */
-.custom-trail-art {
-    position: relative;
+.hero-scroll, .hero-coordinate {
+    font-size: 0.82rem;
+    color: rgba(255,255,255,0.78);
 }
 
-/* Gallery — Uncropped Natural Aspect Ratio Masonry */
+/* Intro & Services */
+.intro-grid {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 2rem;
+    align-items: center;
+}
+
+.intro-mark {
+    font-family: "Manrope", sans-serif;
+    font-weight: 800;
+    color: var(--forest);
+    margin: 0;
+}
+
+.round-link {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--border);
+    font-weight: 700;
+}
+
 .section-heading, .social-heading {
     display: flex;
     flex-wrap: wrap;
@@ -262,6 +336,374 @@ a {
     gap: 1rem;
     margin-bottom: 2rem;
 }
+
+.service-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.service-card {
+    position: relative;
+    min-height: 230px;
+    border-radius: var(--radius);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 1.15rem;
+    color: #fff;
+    background: var(--forest-deep);
+}
+
+    .service-card img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        filter: brightness(0.62);
+    }
+
+    .service-card > span {
+        position: relative;
+        z-index: 1;
+    }
+
+.service-feature {
+    grid-column: span 2;
+}
+
+.service-card-title {
+    font-family: "Manrope", sans-serif;
+    font-weight: 800;
+    font-size: 1.2rem;
+}
+
+    .service-card-title small {
+        display: block;
+        font-weight: 400;
+        font-size: 0.85rem;
+        color: rgba(255,255,255,0.85);
+    }
+
+/* Trails */
+.home-trail-layout {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 2rem;
+    align-items: center;
+}
+
+.trails-section {
+    background: var(--forest);
+    color: #fff;
+}
+
+.section-heading-light h2, .section-heading-light p {
+    color: #fff;
+}
+
+.trail-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+}
+
+.trail-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.14);
+    border-radius: var(--radius);
+    overflow: hidden;
+    color: #fff;
+}
+
+    .trail-card img {
+        width: 100%;
+        height: 240px;
+        object-fit: cover;
+    }
+
+.trail-info {
+    padding: 1.2rem;
+}
+
+.trail-topline {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.5rem;
+    font-size: 0.8rem;
+    margin-bottom: 0.5rem;
+}
+
+.distance-pill {
+    padding: 0.2rem 0.65rem;
+    border-radius: 999px;
+    font-weight: 700;
+    color: var(--text);
+    background: #fff;
+}
+
+    .distance-pill.custom-quote {
+        background: var(--amber);
+    }
+
+.custom-trail-art {
+    position: relative;
+    padding: 1.5rem;
+    background: var(--forest-deep);
+    color: var(--amber);
+}
+
+    .custom-trail-art span {
+        position: absolute;
+        top: 12px;
+        right: 16px;
+        color: #fff;
+        font-weight: 800;
+    }
+
+/* Pricing & Estimator */
+.price-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+    margin-bottom: 2.5rem;
+}
+
+.price-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.6rem;
+}
+
+.price-card-featured {
+    background: var(--forest);
+    color: #fff;
+}
+
+    .price-card-featured h3, .price-card-featured p {
+        color: #fff;
+    }
+
+.price strong {
+    font-size: 2.1rem;
+    font-weight: 800;
+}
+
+.inclusions-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+    background: var(--surface-soft);
+    padding: 1.5rem;
+    border-radius: var(--radius);
+}
+
+.estimator-layout {
+    display: grid;
+    grid-template-columns: 1fr 1.05fr;
+    gap: 2.5rem;
+    align-items: start;
+}
+
+.estimator-card {
+    background: var(--surface);
+    color: var(--text);
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin: 1rem 0;
+}
+
+.field-full {
+    grid-column: 1 / -1;
+}
+
+.field label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 700;
+    margin-bottom: 0.35rem;
+}
+
+.field input, .field select {
+    width: 100%;
+    padding: 0.65rem 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    font: inherit;
+    background: var(--bg);
+    color: var(--text);
+}
+
+.estimator-options {
+    display: grid;
+    gap: 0.5rem;
+    margin: 1rem 0;
+}
+
+.radio-option {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 600;
+    font-size: 0.92rem;
+    cursor: pointer;
+}
+
+.estimate-breakdown {
+    background: var(--surface-soft);
+    border-radius: var(--radius-sm);
+    padding: 1rem;
+    margin: 1rem 0;
+}
+
+.estimate-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 0.65rem;
+}
+
+    .estimate-total strong {
+        font-size: 1.45rem;
+        color: var(--forest);
+    }
+
+.estimate-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+    font-size: 0.85rem;
+    color: var(--muted);
+}
+
+.estimate-warning {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #9a3412;
+    margin: 0.65rem 0 0;
+}
+
+.estimate-custom {
+    display: none;
+    font-size: 0.85rem;
+    color: var(--forest);
+    margin: 0.5rem 0 0;
+}
+
+    .estimate-custom.is-visible {
+        display: block;
+    }
+
+.estimator-hint {
+    font-size: 0.8rem;
+    margin: 0.65rem 0 0;
+}
+
+/* Stats & Field Notes */
+.trail-stats {
+    background: var(--surface-soft);
+    padding: 2.25rem 0;
+}
+
+.trail-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.5rem;
+    align-items: center;
+}
+
+.trail-stat strong {
+    display: block;
+    font-size: 2rem;
+    color: var(--forest);
+}
+
+.field-notes-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 2.5rem;
+}
+
+.field-note {
+    display: flex;
+    gap: 1rem;
+    padding: 1.25rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 1rem;
+}
+
+.field-note-symbol {
+    font-weight: 800;
+    color: var(--amber);
+}
+
+/* Kalga Event & Uncropped Gallery */
+.kalga-event-intro {
+    display: grid;
+    grid-template-columns: minmax(260px, 380px) 1fr;
+    gap: 2rem;
+    align-items: start;
+    margin: 2rem 0;
+}
+
+.kalga-event-poster img {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    border-radius: var(--radius);
+    margin-bottom: 1rem;
+}
+
+.kalga-event-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 1rem;
+}
+
+.kalga-event-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.25rem;
+}
+
+.kalga-event-icon svg {
+    width: 34px;
+    height: 34px;
+    stroke: var(--amber);
+    fill: none;
+    stroke-width: 2;
+}
+
+.kalga-gallery {
+    column-count: 3;
+    column-gap: 1rem;
+    margin-top: 2rem;
+}
+
+    .kalga-gallery figure {
+        break-inside: avoid;
+        margin: 0 0 1rem;
+        border-radius: var(--radius);
+        overflow: hidden;
+        background: var(--surface);
+    }
+
+    .kalga-gallery img, .kalga-gallery video {
+        width: 100%;
+        height: auto;
+        object-fit: contain;
+        display: block;
+    }
 
 .gallery-filters {
     display: flex;
@@ -304,8 +746,7 @@ a {
     cursor: pointer;
 }
 
-    .gallery-card img,
-    .gallery-card video {
+    .gallery-card img, .gallery-card video {
         width: 100%;
         height: auto;
         display: block;
@@ -321,11 +762,6 @@ a {
     font-size: 0.88rem;
     color: var(--text);
     margin: 0;
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
-    line-clamp: 2;
-    overflow: hidden;
 }
 
 .gallery-instagram-cta {
@@ -384,8 +820,7 @@ a {
     gap: 0.65rem;
 }
 
-.gallery-lightbox-image,
-.gallery-lightbox-video {
+.gallery-lightbox-image, .gallery-lightbox-video {
     width: auto;
     max-width: 100%;
     height: auto;
@@ -399,66 +834,6 @@ a {
     color: rgba(255,255,255,0.86);
     text-align: center;
 }
-
-/* Kalga Event Section */
-.kalga-event-intro {
-    display: grid;
-    grid-template-columns: minmax(260px, 380px) 1fr;
-    gap: 2rem;
-    align-items: start;
-    margin: 2rem 0;
-}
-
-.kalga-event-poster img {
-    width: 100%;
-    height: auto;
-    object-fit: contain;
-    border-radius: var(--radius);
-    margin-bottom: 1rem;
-}
-
-.kalga-event-cards {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-    gap: 1rem;
-}
-
-.kalga-event-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 1.25rem;
-}
-
-.kalga-event-icon svg {
-    width: 34px;
-    height: 34px;
-    stroke: var(--amber);
-    fill: none;
-    stroke-width: 2;
-}
-
-.kalga-gallery {
-    column-count: 3;
-    column-gap: 1rem;
-    margin-top: 2rem;
-}
-
-    .kalga-gallery figure {
-        break-inside: avoid;
-        margin: 0 0 1rem;
-        border-radius: var(--radius);
-        overflow: hidden;
-        background: var(--surface);
-    }
-
-    .kalga-gallery img,
-    .kalga-gallery video {
-        width: 100%;
-        height: auto;
-        object-fit: contain;
-        display: block;
-    }
 
 /* Footer */
 .site-footer {
@@ -499,12 +874,16 @@ a {
 
 /* Responsive */
 @media (max-width: 960px) {
-    .media-gallery, .kalga-gallery {
-        column-count: 2;
+    .hero-home .hero-content, .intro-grid, .service-grid, .trail-grid, .price-grid, .estimator-layout, .kalga-event-intro, .footer-grid, .trail-stats-grid, .field-notes-grid {
+        grid-template-columns: 1fr;
     }
 
-    .kalga-event-intro, .footer-grid {
-        grid-template-columns: 1fr;
+    .service-feature {
+        grid-column: span 1;
+    }
+
+    .media-gallery, .kalga-gallery {
+        column-count: 2;
     }
 }
 
@@ -533,5 +912,9 @@ a {
 
     .media-gallery, .kalga-gallery {
         column-count: 1;
+    }
+
+    .form-grid, .inclusions-grid {
+        grid-template-columns: 1fr;
     }
 }
