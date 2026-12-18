@@ -698,11 +698,14 @@ a {
         background: var(--surface);
     }
 
-    .kalga-gallery img, .kalga-gallery video {
-        width: 100%;
+    .kalga-gallery img,
+    .kalga-gallery video,
+    .gallery-card img,
+    .gallery-card video,
+    .gallery-lightbox-image,
+    .gallery-lightbox-video {
         height: auto;
         object-fit: contain;
-        display: block;
     }
 
 .gallery-filters {

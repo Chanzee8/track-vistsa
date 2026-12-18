@@ -334,7 +334,10 @@
                 lbImg.hidden = true;
                 lbVid.hidden = false;
                 lbVid.src = item.src;
+                lbVid.poster = item.poster || "";
                 lbVid.muted = true;
+                lbVid.setAttribute("playsinline", "");
+                lbVid.setAttribute("preload", "metadata");
                 if (soundBtn) {
                     soundBtn.hidden = false;
                     soundBtn.textContent = "Turn sound on";
