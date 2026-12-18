@@ -115,9 +115,11 @@ a {
     top: 0;
     left: 0;
     right: 0;
-    z-index: 100;
+    z-index: 1000;
     padding: 0.85rem 0;
     color: #fff;
+    opacity: 1;
+    visibility: visible;
     transition: background 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
 }
 
@@ -212,18 +214,6 @@ a {
         background: var(--forest-deep);
     }
 
-.button-outline-light {
-    border-color: rgba(255,255,255,0.65);
-    color: #fff;
-    background: transparent;
-}
-
-.button-outline-dark {
-    border-color: var(--forest);
-    color: var(--forest);
-    background: transparent;
-}
-
 /* Hero */
 .hero, .detail-hero {
     position: relative;
@@ -258,14 +248,12 @@ a {
         font-size: 1.05rem;
     }
 
-.hero-actions, .cta-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.85rem;
-    margin-top: 1.4rem;
+/* Custom Trail Art */
+.custom-trail-art {
+    position: relative;
 }
 
-/* Cards */
+/* Gallery — Uncropped Natural Aspect Ratio Masonry */
 .section-heading, .social-heading {
     display: flex;
     flex-wrap: wrap;
@@ -275,161 +263,6 @@ a {
     margin-bottom: 2rem;
 }
 
-.card-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 1.25rem;
-}
-
-.service-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 1.5rem;
-    box-shadow: var(--shadow);
-}
-
-.text-link {
-    color: var(--forest);
-    font-weight: 700;
-}
-
-/* Custom Trail Art */
-.custom-trail-art {
-    position: relative;
-    margin: 1.5rem 0;
-    padding: 1.25rem;
-    border-radius: var(--radius);
-    background: var(--forest);
-    color: var(--amber);
-    max-width: 320px;
-}
-
-    .custom-trail-art svg {
-        width: 100%;
-        height: auto;
-        display: block;
-    }
-
-    .custom-trail-art span {
-        position: absolute;
-        top: 14px;
-        right: 16px;
-        font-weight: 800;
-        font-size: 1.1rem;
-        color: #fff;
-    }
-
-/* Estimator */
-.estimator-split {
-    display: grid;
-    grid-template-columns: 1fr 1.05fr;
-    gap: 2.5rem;
-    align-items: start;
-}
-
-.estimator-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 1.75rem;
-    box-shadow: var(--shadow);
-}
-
-.form-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1rem;
-    margin: 1rem 0;
-}
-
-.field-full {
-    grid-column: 1 / -1;
-}
-
-.field label {
-    display: block;
-    font-size: 0.85rem;
-    font-weight: 700;
-    margin-bottom: 0.35rem;
-}
-
-.field input, .field select {
-    width: 100%;
-    padding: 0.65rem 0.75rem;
-    border: 1px solid var(--border);
-    border-radius: var(--radius-sm);
-    font: inherit;
-    background: var(--bg);
-    color: var(--text);
-}
-
-.estimator-options {
-    display: grid;
-    gap: 0.5rem;
-    margin: 1rem 0;
-}
-
-.radio-option {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    font-weight: 600;
-    font-size: 0.92rem;
-    cursor: pointer;
-}
-
-.estimate-breakdown {
-    background: var(--surface-soft);
-    border-radius: var(--radius-sm);
-    padding: 1rem;
-    margin: 1rem 0;
-}
-
-.estimate-total {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    margin-bottom: 0.65rem;
-}
-
-    .estimate-total strong {
-        font-size: 1.45rem;
-        color: var(--forest);
-    }
-
-.estimate-items {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem 1rem;
-    font-size: 0.85rem;
-    color: var(--muted);
-}
-
-.estimate-warning {
-    font-size: 0.82rem;
-    font-weight: 700;
-    color: #9a3412;
-    margin: 0.65rem 0 0;
-}
-
-.estimate-custom {
-    display: none;
-    font-size: 0.85rem;
-    color: var(--forest);
-    margin: 0.5rem 0 0;
-}
-
-    .estimate-custom.is-visible {
-        display: block;
-    }
-
-.estimator-hint {
-    font-size: 0.8rem;
-    margin: 0.65rem 0 0;
-}
-
-/* Gallery — Uncropped Natural Aspect Ratio Masonry */
 .gallery-filters {
     display: flex;
     flex-wrap: wrap;
@@ -567,7 +400,7 @@ a {
     text-align: center;
 }
 
-/* Kalga Event Section (uncropped gallery) */
+/* Kalga Event Section */
 .kalga-event-intro {
     display: grid;
     grid-template-columns: minmax(260px, 380px) 1fr;
@@ -670,7 +503,7 @@ a {
         column-count: 2;
     }
 
-    .estimator-split, .kalga-event-intro, .footer-grid {
+    .kalga-event-intro, .footer-grid {
         grid-template-columns: 1fr;
     }
 }
@@ -700,9 +533,5 @@ a {
 
     .media-gallery, .kalga-gallery {
         column-count: 1;
-    }
-
-    .form-grid {
-        grid-template-columns: 1fr;
     }
 }

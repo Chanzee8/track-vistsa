@@ -1,79 +1,180 @@
 <!doctype html>
 <html lang="en">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#1B3B2B">
-    <meta name="description" content="Explore Track Vista's Himachal Pradesh photo and video gallery—full uncropped mountain trails, camps, Kalga snow scenes, and field clips.">
-    <title>Himachal Photo &amp; Video Gallery | Track Vista</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../css/style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1B3B2B">
+  <meta name="description" content="Track Vista offers local-led Himachal trekking, hiking, stays, taxi, bus, and custom mountain journeys.">
+  <title>Track Vista | Local-Led Himachal Journeys</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
 </head>
-<body data-service="gallery">
-    <div class="preloader" aria-hidden="true">
-        <svg viewBox="0 0 160 70"><path d="M5 61 48 13l25 27 15-17 67 38M5 61h150M48 13l10 20 15 7" /></svg>
-        <span>Finding the trail</span>
-    </div>
+<body>
+  <div class="preloader" aria-hidden="true">
+    <svg viewBox="0 0 160 70"><path d="M5 61 48 13l25 27 15-17 67 38M5 61h150M48 13l10 20 15 7"/></svg>
+    <span>Finding the trail</span>
+  </div>
 
-    <div id="site-header"></div>
+  <div id="site-header"></div>
 
-    <main>
-        <section class="detail-hero gallery-page-hero" aria-labelledby="gallery-title">
-            <div class="detail-hero-image" aria-hidden="true" style="background-image:linear-gradient(90deg,#091c13c9,#091c1360 55%,#091c131c),linear-gradient(0deg,#091c13b8,transparent 58%),url('../assets/images/himachal/himachal-06.jpg')"></div>
-            <div class="detail-hero-content wrap">
-                <p class="eyebrow">Track Vista · Himachal Pradesh</p>
-                <h1 id="gallery-title">Mountain days,<br><em>uncropped.</em></h1>
-                <p>Every Himachal photograph, Kalga winter frame, and field video shown in its original aspect ratio—no cropping, no duplicates.</p>
-                <a class="button button-amber" href="#gallery-library">Explore the gallery <span aria-hidden="true">↓</span></a>
-            </div>
-        </section>
-
-        <section class="social-section section-pad" id="gallery-library">
-            <div class="wrap">
-                <div class="social-heading reveal">
-                    <div>
-                        <p class="eyebrow">Field notes in frames</p>
-                        <h2>Himachal, <em>as it stays with you.</em></h2>
-                    </div>
-                    <a class="social-follow" href="https://instagram.com/track_vista" target="_blank" rel="noopener noreferrer" aria-label="Follow Track Vista on Instagram">@track_vista <span aria-hidden="true">↗</span></a>
-                </div>
-
-                <div class="gallery-filters reveal" role="group" aria-label="Filter gallery">
-                    <button class="gallery-filter is-active" type="button" data-filter="all" aria-pressed="true">All</button>
-                    <button class="gallery-filter" type="button" data-filter="videos" aria-pressed="false">Videos &amp; Reels</button>
-                    <button class="gallery-filter" type="button" data-filter="treks" aria-pressed="false">Treks &amp; Summits</button>
-                    <button class="gallery-filter" type="button" data-filter="kalga" aria-pressed="false">Kalga</button>
-                    <button class="gallery-filter" type="button" data-filter="drives" aria-pressed="false">Scenic Drives</button>
-                </div>
-
-                <div class="media-gallery" id="media-gallery"></div>
-
-                <a class="button button-dark gallery-instagram-cta" href="https://instagram.com/track_vista" target="_blank" rel="noopener noreferrer">Watch More Reels on @track_vista <span aria-hidden="true">↗</span></a>
-                <p class="image-disclaimer">All photos and field clips are shown in their original width-to-height ratio. Tap any item to open the full viewer.</p>
-            </div>
-        </section>
-    </main>
-
-    <div id="site-footer"></div>
-
-    <dialog class="gallery-lightbox" id="gallery-lightbox" aria-label="Himachal media viewer">
-        <div class="gallery-lightbox-inner">
-            <div class="gallery-lightbox-controls">
-                <button class="gallery-sound-toggle" id="gallery-sound-toggle" type="button" aria-pressed="false" hidden>Turn sound on</button>
-                <button class="gallery-lightbox-close" type="button" aria-label="Close media viewer">Close <span aria-hidden="true">×</span></button>
-            </div>
-            <figure class="gallery-lightbox-figure">
-                <img class="gallery-lightbox-image" id="gallery-lightbox-image" alt="" hidden>
-                <video class="gallery-lightbox-video" id="gallery-lightbox-video" controls playsinline preload="none" hidden></video>
-                <figcaption class="gallery-lightbox-caption" id="gallery-lightbox-caption"></figcaption>
-            </figure>
+  <main>
+    <!-- 1. Hero -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-bg" aria-hidden="true" style="background-image:linear-gradient(90deg,#091c13cf,#091c1366 55%,#091c1324),linear-gradient(0deg,#091c13c4,transparent 58%),url('assets/images/himachal/himachal-04.jpg')"></div>
+      <div class="wrap hero-content">
+        <p class="eyebrow">Himachal Pradesh · Local Guides</p>
+        <h1 id="hero-title">Discover the Real<br>Himachal <em>with Track Vista.</em></h1>
+        <p>Guided Himalayan treks, scenic road trips, and curated mountain stays across Himachal Pradesh.</p>
+        <div class="hero-actions">
+          <a class="button button-amber" href="pages/trekking.html">Explore Services <span aria-hidden="true">↓</span></a>
+          <a class="button button-outline-light" href="#" data-wa="Hello Track Vista, I'd like to plan a trip in Himachal.">WhatsApp Inquiry <span aria-hidden="true">↗</span></a>
         </div>
-    </dialog>
+      </div>
+    </section>
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
-    <script src="../js/main.js" defer></script>
+    <!-- 2. Services -->
+    <section class="section-pad" id="services">
+      <div class="wrap">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">What we plan</p>
+            <h2>Built around <em>how you travel.</em></h2>
+          </div>
+          <p>Choose a trail, a stay, or a full valley route. We confirm availability, weather, and exact pricing directly on WhatsApp.</p>
+        </div>
+
+        <div class="card-grid">
+          <article class="service-card">
+            <h3>Trekking &amp; Hiking</h3>
+            <p>Local-led routes under 10 km and custom 10–15 km itineraries with guide, camping gear, meals, and trail stays.</p>
+            <a class="text-link" href="pages/trekking.html">Explore trekking ↗</a>
+          </article>
+          <article class="service-card">
+            <h3>Camps &amp; Stays</h3>
+            <p>Riverside camps, wooden cottages, homestays, and trailhead base camps across Parvati Valley, Shimla, and Kinnaur.</p>
+            <a class="text-link" href="pages/stay.html">Explore stays ↗</a>
+          </article>
+          <article class="service-card">
+            <h3>Taxi &amp; Volvo Bus</h3>
+            <p>Separate mountain transport inquiries—sedan, Innova Crysta, Tempo Traveller, and intercity Volvo connections.</p>
+            <a class="text-link" href="pages/taxi.html">Plan transport ↗</a>
+          </article>
+          <article class="service-card">
+            <h3>Live Tour &amp; Events</h3>
+            <p>Seasonal weather checks, snow updates, and mountain events like the Kalga New Year Party (30 Dec – 1 Jan).</p>
+            <a class="text-link" href="pages/live-tour.html">View live events ↗</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Kalga New Year Party (Middle of the Home Page) -->
+    <section class="kalga-event-section section-pad surface-soft" id="kalga-new-year-party" aria-labelledby="kalga-event-title">
+      <div class="wrap">
+        <div class="kalga-event-heading">
+          <div>
+            <p class="eyebrow">Live event · Parvati Valley</p>
+            <h2 id="kalga-event-title">Kalga New Year <em>Party</em></h2>
+            <p class="kalga-event-date">30 Dec – 1 Jan · Kalga, Himachal Pradesh</p>
+          </div>
+          <p>Welcome the New Year in the mountains with music, warm fires, local food, valley activities, and a stay surrounded by pine forest.</p>
+        </div>
+
+        <div class="kalga-event-intro">
+          <div class="kalga-event-poster">
+            <img src="assets/images/Kalga/kalga_newyear_party_poster.jpg" alt="Kalga New Year Party poster for 30 December to 1 January" loading="lazy">
+            <a class="button button-amber" href="#" data-wa="Hello Track Vista, I want to book passes for the Kalga New Year Party (30 Dec - 1 Jan)." target="_blank" rel="noopener noreferrer">
+              Book passes on WhatsApp <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+
+          <div class="kalga-event-details">
+            <p class="eyebrow">What’s included</p>
+
+            <div class="kalga-event-cards">
+              <article class="kalga-event-card">
+                <div class="kalga-event-icon" aria-hidden="true">
+                  <svg viewBox="0 0 48 48" role="img">
+                    <path d="M7 34c8-7 12-15 17-25 2 10 5 17 17 25M9 39h30M15 31l-4-7m22 7 5-7M20 21l-5-5m13 8 7-5" />
+                  </svg>
+                </div>
+                <h3>DJ Party</h3>
+                <p><strong>Psy DJ Night</strong> with immersive beats, mountain air, and a dance floor beneath the stars.</p>
+              </article>
+
+              <article class="kalga-event-card">
+                <div class="kalga-event-icon" aria-hidden="true">
+                  <svg viewBox="0 0 48 48" role="img">
+                    <path d="M24 42c8-7 13-13 13-21a13 13 0 0 0-26 0c0 8 5 14 13 21Z" />
+                    <path d="M24 34c-4-5-4-10 0-15 4 5 4 10 0 15Zm0-15c-3-3-3-6 0-9 3 3 3 6 0 9Z" />
+                  </svg>
+                </div>
+                <h3>Bonfire</h3>
+                <p>Gather around a glowing bonfire for stories, conversations, and a slow winter night in Kalga.</p>
+              </article>
+
+              <article class="kalga-event-card">
+                <div class="kalga-event-icon" aria-hidden="true">
+                  <svg viewBox="0 0 48 48" role="img">
+                    <path d="M8 22h32M11 22v17h26V22M8 22l5-9h22l5 9M17 13V8h14v5M19 30h10M19 39v-9m10 9v-9" />
+                  </svg>
+                </div>
+                <h3>Stay with Dinner</h3>
+                <p>Settle into a comfortable mountain stay with a hearty dinner and everything needed for a restful evening.</p>
+              </article>
+
+              <article class="kalga-event-card">
+                <div class="kalga-event-icon" aria-hidden="true">
+                  <svg viewBox="0 0 48 48" role="img">
+                    <path d="M9 35c8-9 15-13 30-22M9 35c10-1 19 1 30 5M19 27l-5-11m12 4 3-12m1 18 10-3" />
+                    <circle cx="14" cy="16" r="3" />
+                    <circle cx="29" cy="10" r="3" />
+                    <circle cx="40" cy="37" r="3" />
+                  </svg>
+                </div>
+                <h3>Dapo Activity</h3>
+                <p>Join the Dapo activity for a playful, social mountain experience built around the valley community.</p>
+              </article>
+            </div>
+
+            <div class="cta-row">
+              <a class="button button-dark" href="pages/live-tour.html#kalga-new-year-party">Full event details &amp; Kalga clips ↗</a>
+              <a class="button button-outline-dark" href="pages/gallery.html">Browse full photo &amp; video gallery</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Custom Trail Estimator -->
+    <section class="section-pad" id="custom-trail">
+      <div class="wrap estimator-split">
+        <div>
+          <p class="eyebrow">Instant trail estimate</p>
+          <h2>Transparent pricing <em>before you pack.</em></h2>
+          <p>Pick a route, trip length, and group size to get a live estimate. Routes between 10–15 km are quoted directly on WhatsApp.</p>
+          <div class="custom-trail-art" aria-hidden="true">
+            <svg viewBox="0 0 200 100" aria-hidden="true">
+              <path d="M10 85 L55 30 L95 62 L135 20 L190 85" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>31°</span>
+          </div>
+          <div class="cta-row">
+            <a class="button button-dark" href="pages/gallery.html">Browse full photo &amp; video gallery ↗</a>
+          </div>
+        </div>
+        <div class="estimator-card" id="price-estimator"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/estimator.js" defer></script>
 </body>
 </html>

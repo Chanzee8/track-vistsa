@@ -22,9 +22,7 @@
     ["Gallery", "gallery.html"]
   ];
 
-  // Single deduplicated list of all uploaded assets (original aspect ratios preserved)
   var galleryMedia = [
-    // Himachal photos
     { type: "image", src: rootPrefix + "assets/images/himachal/himachal-01.jpg", category: "treks", caption: "Snow-covered hilltop shrine under clear Himachal skies." },
     { type: "image", src: rootPrefix + "assets/images/himachal/himachal-02.jpg", category: "drives", caption: "Winter hillside town dusted with fresh snow." },
     { type: "image", src: rootPrefix + "assets/images/himachal/himachal-03.jpg", category: "drives", caption: "Snow-lined mountain lane beneath frosted trees." },
@@ -36,7 +34,6 @@
     { type: "image", src: rootPrefix + "assets/images/himachal/himachal-09.jpg", category: "treks", caption: "Wooden footbridge crossing a rocky mountain stream." },
     { type: "image", src: rootPrefix + "assets/images/himachal/himachal-10.jpg", category: "treks", caption: "Traditional Kath-Kuni timber temple in the valley." },
 
-    // Kalga photos + poster (matching exact uploaded extensions)
     { type: "image", src: rootPrefix + "assets/images/Kalga/Kalga_1.jpg", category: "kalga", caption: "Winter morning prayer flags and snow-covered fence in Kalga." },
     { type: "image", src: rootPrefix + "assets/images/Kalga/Kalga_2.jpeg", category: "kalga", caption: "Snowy trees and painted cottage exterior in Kalga." },
     { type: "image", src: rootPrefix + "assets/images/Kalga/Kalga_3.jpg", category: "kalga", caption: "Prayer flags stretching above a snow-covered shelter in Kalga." },
@@ -45,7 +42,6 @@
     { type: "image", src: rootPrefix + "assets/images/Kalga/Kalga_7.jpg", category: "kalga", caption: "Wooden ladder and mountain stay blanketed in snow." },
     { type: "image", src: rootPrefix + "assets/images/Kalga/kalga_newyear_party_poster.jpg", category: "kalga", caption: "Kalga New Year Party poster · 30 Dec – 1 Jan." },
 
-    // Gallery videos (no duplicates)
     { type: "video", src: rootPrefix + "assets/videos/gallery/trackvista-reel-01.mp4", category: "videos", caption: "Hilltop shrine with prayer flags and tridents." },
     { type: "video", src: rootPrefix + "assets/videos/gallery/trackvista-reel-02.mp4", category: "videos", caption: "Mountain stream rushing over valley rocks." },
     { type: "video", src: rootPrefix + "assets/videos/gallery/trackvista-reel-03.mp4", category: "videos", caption: "Dusk walk along a pine-lined mountain trail." },
@@ -57,7 +53,6 @@
     { type: "video", src: rootPrefix + "assets/videos/gallery/trackvista-reel-09.mp4", category: "videos", caption: "Walking across an open ridge overlooking mountain ranges." },
     { type: "video", src: rootPrefix + "assets/videos/gallery/trackvista-reel-10.mp4", category: "videos", caption: "Wooden mountain pavilion in a grassy clearing." },
 
-    // Kalga videos
     { type: "video", src: rootPrefix + "assets/videos/Kalga/Kalga.mp4", category: "videos", caption: "Snowy yard and camp shelter in Kalga." },
     { type: "video", src: rootPrefix + "assets/videos/Kalga/Kalgavalley.mp4", category: "videos", caption: "Pan across snow-covered prayer flags and Kalga valley." }
   ];
@@ -144,119 +139,3 @@
       el.setAttribute("href", "https://wa.me/" + phone + "?text=" + encodeURIComponent(el.dataset.wa));
     });
   }
-
-  function initGallery() {
-    var grid = document.getElementById("media-gallery");
-    if (!grid) return;
-
-    var lightbox = document.getElementById("gallery-lightbox");
-    var lbImg = document.getElementById("gallery-lightbox-image");
-    var lbVid = document.getElementById("gallery-lightbox-video");
-    var lbCap = document.getElementById("gallery-lightbox-caption");
-    var lbClose = lightbox ? lightbox.querySelector(".gallery-lightbox-close") : null;
-    var soundBtn = document.getElementById("gallery-sound-toggle");
-
-    function openLightbox(item) {
-      if (!lightbox || !lbImg || !lbVid) return;
-      if (lbCap) lbCap.textContent = item.caption;
-      if (item.type === "video") {
-        lbImg.hidden = true;
-        lbVid.hidden = false;
-        lbVid.src = item.src;
-        lbVid.muted = true;
-        if (soundBtn) {
-          soundBtn.hidden = false;
-          soundBtn.textContent = "Turn sound on";
-          soundBtn.setAttribute("aria-pressed", "false");
-        }
-        lbVid.play().catch(function () {});
-      } else {
-        lbVid.pause();
-        lbVid.removeAttribute("src");
-        lbVid.hidden = true;
-        lbImg.hidden = false;
-        lbImg.src = item.src;
-        lbImg.alt = item.caption;
-        if (soundBtn) soundBtn.hidden = true;
-      }
-      if (typeof lightbox.showModal === "function") {
-        lightbox.showModal();
-      }
-    }
-
-    function render(filter) {
-      var items = galleryMedia.filter(function (item) {
-        if (filter === "all") return true;
-        if (filter === "videos") return item.type === "video";
-        if (filter === "kalga") return item.src.indexOf("/Kalga/") !== -1;
-        return item.category === filter;
-      });
-      grid.innerHTML = "";
-      items.forEach(function (item) {
-        var card = document.createElement("figure");
-        card.className = "gallery-card";
-        if (item.type === "video") {
-          card.innerHTML =
-            '<video src="' + item.src + '" muted loop playsinline preload="metadata"></video>' +
-            '<figcaption class="gallery-card-body"><p class="gallery-card-caption">' + item.caption + '</p></figcaption>';
-        } else {
-          card.innerHTML =
-            '<img src="' + item.src + '" alt="' + item.caption + '" loading="lazy">' +
-            '<figcaption class="gallery-card-body"><p class="gallery-card-caption">' + item.caption + '</p></figcaption>';
-        }
-        card.addEventListener("click", function () { openLightbox(item); });
-        grid.appendChild(card);
-      });
-    }
-
-    document.querySelectorAll(".gallery-filter").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        document.querySelectorAll(".gallery-filter").forEach(function (b) {
-          b.classList.remove("is-active");
-          b.setAttribute("aria-pressed", "false");
-        });
-        btn.classList.add("is-active");
-        btn.setAttribute("aria-pressed", "true");
-        render(btn.dataset.filter || "all");
-      });
-    });
-
-    if (lbClose && lightbox) {
-      lbClose.addEventListener("click", function () {
-        if (lbVid) lbVid.pause();
-        if (typeof lightbox.close === "function") lightbox.close();
-      });
-      lightbox.addEventListener("click", function (e) {
-        if (e.target === lightbox) {
-          if (lbVid) lbVid.pause();
-          if (typeof lightbox.close === "function") lightbox.close();
-        }
-      });
-    }
-    if (soundBtn && lbVid) {
-      soundBtn.addEventListener("click", function () {
-        var nextMuted = !lbVid.muted;
-        lbVid.muted = nextMuted;
-        soundBtn.textContent = nextMuted ? "Turn sound on" : "Mute sound";
-        soundBtn.setAttribute("aria-pressed", String(!nextMuted));
-      });
-    }
-
-    render("all");
-  }
-
-  function initAll() {
-    renderHeader();
-    renderFooter();
-    wireWhatsAppLinks();
-    initGallery();
-    var preloader = document.querySelector(".preloader");
-    if (preloader) preloader.classList.add("is-done");
-  }
-
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", initAll);
-  } else {
-    initAll();
-  }
-}());
