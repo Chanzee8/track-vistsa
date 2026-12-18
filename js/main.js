@@ -31,6 +31,119 @@
         ["Gallery", "gallery.html"],
     ];
 
+    var servicePages = {
+        trekking: {
+            eyebrow: "Guided trails · Himachal Pradesh",
+            title: "Trekking in Himachal",
+            description: "Explore local-led mountain routes with clear inclusions, route-specific pricing, and a plan confirmed with your guide.",
+            image: "assets/images/himachal/himachal-06.jpg",
+            highlights: [
+                ["Short trail days", "Choose a confirmed route and turnaround suited to your group and the day."],
+                ["Local mountain guides", "Walk with a certified local guide who can adapt to trail and weather conditions."],
+                ["Clear trail pricing", "Under-10-km routes start at ₹3,500 per person per day; longer routes need a custom quote."],
+            ],
+        },
+        hiking: {
+            eyebrow: "A day on the trail",
+            title: "Hiking in Himachal",
+            description: "Find a manageable day hike with a local guide, a confirmed route, and time to enjoy the mountain scenery.",
+            image: "assets/images/himachal/himachal-07.jpg",
+            highlights: [
+                ["Choose your pace", "Discuss distance, difficulty, and turnaround before setting out."],
+                ["Local route support", "Get guidance on trail conditions, timing, and what to carry."],
+                ["Plan the details", "Ask about transport, meals, and a route that fits your group."],
+            ],
+        },
+        stay: {
+            eyebrow: "Make the valley your base",
+            title: "Stays in Himachal",
+            description: "Ask about homestays, cottages, camps, and practical places to stay near the valleys and trails you want to explore.",
+            image: "assets/images/himachal/himachal-10.jpg",
+            highlights: [
+                ["Mountain homestays", "Find a comfortable local base for a slower visit."],
+                ["Cottages and camps", "Ask about seasonal options and the facilities available."],
+                ["Stay near your plans", "Coordinate your stay with nearby trailheads and transport."],
+            ],
+        },
+        taxi: {
+            eyebrow: "The road into the mountains",
+            title: "Taxi in Himachal",
+            description: "Coordinate private road transport to Himachal valleys, trailheads, and stays with a vehicle suited to your group.",
+            image: "assets/images/himachal/himachal-03.jpg",
+            highlights: [
+                ["Choose a vehicle", "Ask about sedan, Innova Crysta, or Tempo Traveller options."],
+                ["Plan your route", "Share pickup, destination, and travel dates for a tailored inquiry."],
+                ["Connect the journey", "Coordinate road transfers with your stay or trail plans."],
+            ],
+        },
+        bus: {
+            eyebrow: "Plan the longer connection",
+            title: "Bus connections in Himachal",
+            description: "Get help thinking through intercity and Volvo bus connections as part of your Himachal journey.",
+            image: "assets/images/himachal/himachal-05.jpg",
+            highlights: [
+                ["Intercity connections", "Discuss bus routes between your arrival point and the mountains."],
+                ["Last-mile planning", "Coordinate onward travel to your stay or trailhead."],
+                ["Travel-date details", "Share your dates and group size to plan the connection."],
+            ],
+        },
+        "solo-travel": {
+            eyebrow: "Travel at your own pace",
+            title: "Solo travel in Himachal",
+            description: "Shape a solo trip around your interests, budget, and pace, with local help for stays, routes, and connections.",
+            image: "assets/images/himachal/himachal-08.jpg",
+            highlights: [
+                ["Flexible trip ideas", "Build an itinerary around the valleys and experiences that interest you."],
+                ["Local support", "Ask about practical stays, trail options, and getting around."],
+                ["Community experiences", "Find opportunities to meet fellow travelers while keeping your own pace."],
+            ],
+        },
+        honeymoon: {
+            eyebrow: "A slower kind of getaway",
+            title: "Honeymoon in Himachal",
+            description: "Plan a thoughtful mountain escape with time for scenic drives, comfortable stays, and the places you want to discover together.",
+            image: "assets/images/himachal/himachal-02.jpg",
+            highlights: [
+                ["Choose your setting", "Explore ideas around Shimla, Manali, Kullu, or Dalhousie."],
+                ["Stay and travel", "Coordinate accommodation and transport around your dates."],
+                ["Make it personal", "Share your pace and preferences for a trip shaped around you."],
+            ],
+        },
+        "pilgrim-tour": {
+            eyebrow: "Journeys with meaning",
+            title: "Pilgrim tours in Himachal",
+            description: "Plan a spiritual journey with route, travel, and timing details discussed before you set out.",
+            image: "assets/images/himachal/himachal-01.jpg",
+            highlights: [
+                ["Talk through the route", "Ask about destinations including Churdhar, Manimahesh, and Manikaran Sahib."],
+                ["Plan around conditions", "Confirm access, season, and itinerary details for your dates."],
+                ["Coordinate the journey", "Discuss transport and stays alongside your visit."],
+            ],
+        },
+        "educational-tour": {
+            eyebrow: "Bring the classroom outside",
+            title: "Educational tours in Himachal",
+            description: "Plan a group visit focused on Himalayan ecology, local culture, and outdoor learning.",
+            image: "assets/images/himachal/himachal-09.jpg",
+            highlights: [
+                ["Learning in the field", "Shape activities around ecology, landscape, and local culture."],
+                ["Group planning", "Share your group size, age range, and learning goals."],
+                ["Responsible outings", "Discuss supervision, safety, and practical trip arrangements."],
+            ],
+        },
+        "live-tour": {
+            eyebrow: "Seasonal updates · Live events",
+            title: "Live tours and events",
+            description: "Ask about seasonal weather, trail access, live previews, and events happening in Himachal.",
+            image: "assets/images/Kalga/Kalga_1.jpg",
+            highlights: [
+                ["Current conditions", "Check seasonal weather, snow, and access before you travel."],
+                ["Live trail previews", "Ask about available virtual and on-the-ground updates."],
+                ["Kalga New Year Party", "See event details, photos, and videos below."],
+            ],
+        },
+    };
+
     var galleryMedia = [
         {
             type: "image",
@@ -300,6 +413,32 @@
         }
     }
 
+    function renderServicePage() {
+        var host = document.getElementById("service-page-content") || document.getElementById("service-content");
+        var service = document.body && document.body.dataset ? document.body.dataset.service : "";
+        var page = servicePages[service];
+        if (!host || !page) return;
+
+        host.innerHTML =
+            '<section class="detail-hero" aria-labelledby="service-title">' +
+            '<div class="detail-hero-image" aria-hidden="true" style="background-image:linear-gradient(90deg,#091c13c9,#091c1360 55%,#091c131c),linear-gradient(0deg,#091c13b8,transparent 58%),url(\'' + rootPrefix + page.image + '\')"></div>' +
+            '<div class="detail-hero-content wrap">' +
+            '<p class="eyebrow">' + page.eyebrow + '</p>' +
+            '<h1 id="service-title">' + page.title + '</h1>' +
+            '<p>' + page.description + '</p>' +
+            '<div class="cta-row"><a class="button button-amber" href="#" data-wa="Hello Track Vista, ' + page.description + '">Ask us on WhatsApp <span aria-hidden="true">↗</span></a>' +
+            (service === "trekking" ? '<a class="button button-outline text-link-light" href="#estimator">Estimate a trail day <span aria-hidden="true">↓</span></a>' : "") +
+            '</div></div></section>' +
+            '<section class="section-pad"><div class="wrap">' +
+            '<div class="section-heading"><div><p class="eyebrow">Plan with Track Vista</p><h2>Start with the details.<br><em>We’ll help shape the rest.</em></h2></div><p>' + page.description + '</p></div>' +
+            '<div class="price-grid">' + page.highlights.map(function (highlight) {
+                return '<article class="price-card"><h3>' + highlight[0] + '</h3><p>' + highlight[1] + '</p></article>';
+            }).join("") + '</div>' +
+            (service === "trekking" ?
+                '<div id="inclusions" class="inclusions-block"></div></div></section>' :
+                '<div class="cta-row"><a class="button button-dark" href="' + pagesPrefix + 'gallery.html">Explore the Himachal gallery <span aria-hidden="true">↗</span></a></div></div></section>');
+    }
+
     function wireWhatsAppLinks() {
         document.querySelectorAll("[data-wa]").forEach(function (el) {
             el.setAttribute("href", "https://wa.me/" + phone + "?text=" + encodeURIComponent(el.dataset.wa));
@@ -420,6 +559,7 @@
     function initAll() {
         renderHeader();
         renderFooter();
+        renderServicePage();
         wireWhatsAppLinks();
         renderInclusions();
         initGallery();
