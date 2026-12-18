@@ -10,7 +10,7 @@
     ["Honeymoon package", "honeymoon.html"], ["Solo travel", "solo-travel.html"],
     ["Trekking", "trekking.html"], ["Hiking", "hiking.html"], ["Stay", "stay.html"],
     ["Taxi", "taxi.html"], ["Bus", "bus.html"], ["Educational tour", "educational-tour.html"],
-    ["Pilgrim tour", "pilgrim-tour.html"], ["Live tour and event", "live-tour.html"]
+    ["Pilgrim tour", "pilgrim-tour.html"], ["Live Tour and Event", "live-tour.html"]
   ];
   var photoCount = 45;
   var mediaGallery = document.getElementById("media-gallery");
@@ -214,7 +214,8 @@
       directory: true, pricing: true
     },
     stay: {
-      title: "Stay in Himachal", phrase: "Stay close<br><em>to what brought you.</em>',
+      title: "Stay in Himachal",
+      phrase: "Stay close<br><em>to what brought you.</em>',
       description: "Explore riverside camps, wooden cottages, homestays and trailhead base-camp options across Himachal.",
       intro: "A good base changes the whole trip. Tell us which valley you’re exploring and what kind of stay you’re after; we’ll check options and availability directly.",
       image: "photo-1445019980597-93fa8acb246c", gallery: ["photo-1449158743715-0a90ebb6d2d8","photo-1505693416388-ac5ce068fe85","photo-1470770841072-f978cf4d019e"], localGallery: [2,10,34],
