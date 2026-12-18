@@ -27,43 +27,200 @@
         ["Honeymoon", "honeymoon.html"],
         ["Pilgrim Tour", "pilgrim-tour.html"],
         ["Educational Tour", "educational-tour.html"],
-        ["Live Tour & Event", "live-tour.html"],
-        ["Gallery", "gallery.html"]
+        ["Live Tour and Event", "live-tour.html"],
+        ["Gallery", "gallery.html"],
     ];
 
     var galleryMedia = [
-        { type: "image", src: rootPrefix + "assets/images/himachal/himachal-01.jpg", category: "treks", caption: "Snow-covered hilltop shrine under clear Himachal skies." },
-        { type: "image", src: rootPrefix + "assets/images/himachal/himachal-02.jpg", category: "drives", caption: "Winter hillside town dusted with fresh snow." },
-        { type: "image", src: rootPrefix + "assets/images/himachal/himachal-03.jpg", category: "drives", caption: "Snow-lined mountain lane beneath frosted trees." },
-        { type: "image", src: rootPrefix + "assets/images/himachal/himachal-04.jpg", category: "drives", caption: "Snowy ridge and church beneath blue winter sky." },
-        { type: "image", src: rootPrefix + "assets/images/himachal/himachal-05.jpg", category: "treks", caption: "Green terraced hills and ridge views in Himachal." },
-        { type: "image", src: rootPrefix + "assets/images/himachal/himachal-06.jpg", category: "treks", caption: "High-altitude alpine meadow camp surrounded by ridges." },
-        { type: "image", src: rootPrefix + "assets/images/himachal/himachal-07.jpg", category: "treks", caption: "Dramatic rocky peaks rising above the valley." },
-        { type: "image", src: rootPrefix + "assets/images/himachal/himachal-08.jpg", category: "treks", caption: "Flock grazing across an open Himalayan pasture." },
-        { type: "image", src: rootPrefix + "assets/images/himachal/himachal-09.jpg", category: "treks", caption: "Wooden footbridge crossing a rocky mountain stream." },
-        { type: "image", src: rootPrefix + "assets/images/himachal/himachal-10.jpg", category: "treks", caption: "Traditional Kath-Kuni timber temple in the valley." },
+        {
+            type: "image",
+            src: rootPrefix + "assets/images/himachal/himachal-01.jpg",
+            category: "treks",
+            caption: "Snow-covered hilltop shrine under clear Himachal skies.",
+        },
+        {
+            type: "image",
+            src: rootPrefix + "assets/images/himachal/himachal-02.jpg",
+            category: "drives",
+            caption: "Winter hillside town dusted with fresh snow.",
+        },
+        {
+            type: "image",
+            src: rootPrefix + "assets/images/himachal/himachal-03.jpg",
+            category: "drives",
+            caption: "Snow-lined mountain lane beneath frosted trees.",
+        },
+        {
+            type: "image",
+            src: rootPrefix + "assets/images/himachal/himachal-04.jpg",
+            category: "drives",
+            caption: "Snowy ridge and church beneath blue winter sky.",
+        },
+        {
+            type: "image",
+            src: rootPrefix + "assets/images/himachal/himachal-05.jpg",
+            category: "treks",
+            caption: "Green terraced hills and ridge views in Himachal.",
+        },
+        {
+            type: "image",
+            src: rootPrefix + "assets/images/himachal/himachal-06.jpg",
+            category: "treks",
+            caption: "High-altitude alpine meadow camp surrounded by ridges.",
+        },
+        {
+            type: "image",
+            src: rootPrefix + "assets/images/himachal/himachal-07.jpg",
+            category: "treks",
+            caption: "Dramatic rocky peaks rising above the valley.",
+        },
+        {
+            type: "image",
+            src: rootPrefix + "assets/images/himachal/himachal-08.jpg",
+            category: "treks",
+            caption: "Flock grazing across an open Himalayan pasture.",
+        },
+        {
+            type: "image",
+            src: rootPrefix + "assets/images/himachal/himachal-09.jpg",
+            category: "treks",
+            caption: "Wooden footbridge crossing a rocky mountain stream.",
+        },
+        {
+            type: "image",
+            src: rootPrefix + "assets/images/himachal/himachal-10.jpg",
+            category: "treks",
+            caption: "Traditional Kath-Kuni timber temple in the valley.",
+        },
 
-        { type: "image", src: rootPrefix + "assets/images/Kalga/Kalga_1.jpg", category: "kalga", caption: "Winter morning prayer flags and snow-covered fence in Kalga." },
-        { type: "image", src: rootPrefix + "assets/images/Kalga/Kalga_2.jpeg", category: "kalga", caption: "Snowy trees and painted cottage exterior in Kalga." },
-        { type: "image", src: rootPrefix + "assets/images/Kalga/Kalga_3.jpg", category: "kalga", caption: "Prayer flags stretching above a snow-covered shelter in Kalga." },
-        { type: "image", src: rootPrefix + "assets/images/Kalga/Kalga_5.jpg", category: "kalga", caption: "Forest ridge and colorful prayer flags in Kalga winter." },
-        { type: "image", src: rootPrefix + "assets/images/Kalga/Kalga_6.jpg", category: "kalga", caption: "Frost-coated orchard branches against the blue dusk sky." },
-        { type: "image", src: rootPrefix + "assets/images/Kalga/Kalga_7.jpg", category: "kalga", caption: "Wooden ladder and mountain stay blanketed in snow." },
-        { type: "image", src: rootPrefix + "assets/images/Kalga/kalga_newyear_party_poster.jpg", category: "kalga", caption: "Kalga New Year Party poster · 30 Dec – 1 Jan." },
+        {
+            type: "image",
+            src: rootPrefix + "assets/images/Kalga/Kalga_1.jpg",
+            category: "kalga",
+            caption: "Winter morning prayer flags and snow-covered fence in Kalga.",
+        },
+        {
+            type: "image",
+            src: rootPrefix + "assets/images/Kalga/Kalga_2.jpeg",
+            category: "kalga",
+            caption: "Snowy trees and painted cottage exterior in Kalga.",
+        },
+        {
+            type: "image",
+            src: rootPrefix + "assets/images/Kalga/Kalga_3.jpg",
+            category: "kalga",
+            caption: "Prayer flags stretching above a snow-covered shelter in Kalga.",
+        },
+        {
+            type: "image",
+            src: rootPrefix + "assets/images/Kalga/Kalga_5.jpg",
+            category: "kalga",
+            caption: "Forest ridge and colorful prayer flags in Kalga winter.",
+        },
+        {
+            type: "image",
+            src: rootPrefix + "assets/images/Kalga/Kalga_6.jpg",
+            category: "kalga",
+            caption: "Frost-coated orchard branches against the blue dusk sky.",
+        },
+        {
+            type: "image",
+            src: rootPrefix + "assets/images/Kalga/Kalga_7.jpg",
+            category: "kalga",
+            caption: "Wooden ladder and mountain stay blanketed in snow.",
+        },
+        {
+            type: "image",
+            src: rootPrefix + "assets/images/Kalga/kalga_newyear_party_poster.jpg",
+            category: "kalga",
+            caption: "Kalga New Year Party poster · 30 Dec – 1 Jan.",
+        },
 
-        { type: "video", src: rootPrefix + "assets/videos/gallery/trackvista-reel-01.mp4", poster: rootPrefix + "assets/images/himachal/himachal-01.jpg", category: "videos", caption: "Hilltop shrine with prayer flags and tridents." },
-        { type: "video", src: rootPrefix + "assets/videos/gallery/trackvista-reel-02.mp4", poster: rootPrefix + "assets/images/himachal/himachal-09.jpg", category: "videos", caption: "Mountain stream rushing over valley rocks." },
-        { type: "video", src: rootPrefix + "assets/videos/gallery/trackvista-reel-03.mp4", poster: rootPrefix + "assets/images/himachal/himachal-03.jpg", category: "videos", caption: "Dusk walk along a pine-lined mountain trail." },
-        { type: "video", src: rootPrefix + "assets/videos/gallery/trackvista-reel-04.mp4", poster: rootPrefix + "assets/images/himachal/himachal-02.jpg", category: "videos", caption: "Narrow-gauge mountain train crossing a bridge." },
-        { type: "video", src: rootPrefix + "assets/videos/gallery/trackvista-reel-05.mp4", poster: rootPrefix + "assets/images/Kalga/kalga_newyear_party_poster.jpg", category: "videos", caption: "Night campfire glowing in the hills." },
-        { type: "video", src: rootPrefix + "assets/videos/gallery/trackvista-reel-06.mp4", poster: rootPrefix + "assets/images/himachal/himachal-05.jpg", category: "videos", caption: "Low sunlight over a mountain hillside and basin." },
-        { type: "video", src: rootPrefix + "assets/videos/gallery/trackvista-reel-07.mp4", poster: rootPrefix + "assets/images/himachal/himachal-08.jpg", category: "videos", caption: "Alpine meadow with grazing sheep." },
-        { type: "video", src: rootPrefix + "assets/videos/gallery/trackvista-reel-08.mp4", poster: rootPrefix + "assets/images/himachal/himachal-06.jpg", category: "videos", caption: "Wide green ridge under overcast skies." },
-        { type: "video", src: rootPrefix + "assets/videos/gallery/trackvista-reel-09.mp4", poster: rootPrefix + "assets/images/himachal/himachal-07.jpg", category: "videos", caption: "Walking across an open ridge overlooking mountain ranges." },
-        { type: "video", src: rootPrefix + "assets/videos/gallery/trackvista-reel-10.mp4", poster: rootPrefix + "assets/images/himachal/himachal-10.jpg", category: "videos", caption: "Wooden mountain pavilion in a grassy clearing." },
+        {
+            type: "video",
+            src: rootPrefix + "assets/videos/gallery/trackvista-reel-01.mp4",
+            poster: rootPrefix + "assets/images/himachal/himachal-01.jpg",
+            category: "videos",
+            caption: "Hilltop shrine with prayer flags and tridents.",
+        },
+        {
+            type: "video",
+            src: rootPrefix + "assets/videos/gallery/trackvista-reel-02.mp4",
+            poster: rootPrefix + "assets/images/himachal/himachal-09.jpg",
+            category: "videos",
+            caption: "Mountain stream rushing over valley rocks.",
+        },
+        {
+            type: "video",
+            src: rootPrefix + "assets/videos/gallery/trackvista-reel-03.mp4",
+            poster: rootPrefix + "assets/images/himachal/himachal-03.jpg",
+            category: "videos",
+            caption: "Dusk walk along a pine-lined mountain trail.",
+        },
+        {
+            type: "video",
+            src: rootPrefix + "assets/videos/gallery/trackvista-reel-04.mp4",
+            poster: rootPrefix + "assets/images/himachal/himachal-02.jpg",
+            category: "videos",
+            caption: "Narrow-gauge mountain train crossing a bridge.",
+        },
+        {
+            type: "video",
+            src: rootPrefix + "assets/videos/gallery/trackvista-reel-05.mp4",
+            poster: rootPrefix + "assets/images/Kalga/kalga_newyear_party_poster.jpg",
+            category: "videos",
+            caption: "Night campfire glowing in the hills.",
+        },
+        {
+            type: "video",
+            src: rootPrefix + "assets/videos/gallery/trackvista-reel-06.mp4",
+            poster: rootPrefix + "assets/images/himachal/himachal-05.jpg",
+            category: "videos",
+            caption: "Low sunlight over a mountain hillside and basin.",
+        },
+        {
+            type: "video",
+            src: rootPrefix + "assets/videos/gallery/trackvista-reel-07.mp4",
+            poster: rootPrefix + "assets/images/himachal/himachal-08.jpg",
+            category: "videos",
+            caption: "Alpine meadow with grazing sheep.",
+        },
+        {
+            type: "video",
+            src: rootPrefix + "assets/videos/gallery/trackvista-reel-08.mp4",
+            poster: rootPrefix + "assets/images/himachal/himachal-06.jpg",
+            category: "videos",
+            caption: "Wide green ridge under overcast skies.",
+        },
+        {
+            type: "video",
+            src: rootPrefix + "assets/videos/gallery/trackvista-reel-09.mp4",
+            poster: rootPrefix + "assets/images/himachal/himachal-07.jpg",
+            category: "videos",
+            caption: "Walking across an open ridge overlooking mountain ranges.",
+        },
+        {
+            type: "video",
+            src: rootPrefix + "assets/videos/gallery/trackvista-reel-10.mp4",
+            poster: rootPrefix + "assets/images/himachal/himachal-10.jpg",
+            category: "videos",
+            caption: "Wooden mountain pavilion in a grassy clearing.",
+        },
 
-        { type: "video", src: rootPrefix + "assets/videos/Kalga/Kalga.mp4", poster: rootPrefix + "assets/images/Kalga/Kalga_1.jpg", category: "videos", caption: "Snowy yard and camp shelter in Kalga." },
-        { type: "video", src: rootPrefix + "assets/videos/Kalga/Kalgavalley.mp4", poster: rootPrefix + "assets/images/Kalga/Kalga_3.jpg", category: "videos", caption: "Pan across snow-covered prayer flags and Kalga valley." }
+        {
+            type: "video",
+            src: rootPrefix + "assets/videos/Kalga/Kalga.mp4",
+            poster: rootPrefix + "assets/images/Kalga/Kalga_1.jpg",
+            category: "videos",
+            caption: "Snowy yard and camp shelter in Kalga.",
+        },
+        {
+            type: "video",
+            src: rootPrefix + "assets/videos/Kalga/Kalgavalley.mp4",
+            poster: rootPrefix + "assets/images/Kalga/Kalga_3.jpg",
+            category: "videos",
+            caption: "Pan across snow-covered prayer flags and Kalga valley.",
+        },
     ];
 
     function renderHeader() {
@@ -86,7 +243,7 @@
                 '<a href="' + pagesPrefix + 'trekking.html">Treks</a>' +
                 '<a href="' + pagesPrefix + 'stay.html">Stays</a>' +
                 '<a href="' + pagesPrefix + 'taxi.html">Taxi</a>' +
-                '<a href="' + pagesPrefix + 'live-tour.html">Live Events</a>' +
+                '<a href="' + pagesPrefix + 'live-tour.html">Live Tour and Event</a>' +
                 '<a href="' + pagesPrefix + 'gallery.html">Gallery</a>' +
                 '</nav>' +
                 '</div>' +
