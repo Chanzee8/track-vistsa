@@ -10,7 +10,7 @@
   var serviceLinks = [
     ["Honeymoon package", "honeymoon.html"], ["Solo travel", "solo-travel.html"],
     ["Trekking", "trekking.html"], ["Hiking", "hiking.html"], ["Stay", "stay.html"],
-    ["Taxi", "taxi.html"], ["Bus", "bus.html"], ["Educational tour", "educational-tour.html"],
+    ["Taxi", "bus.html"], ["Educational tour", "educational-tour.html"],
     ["Pilgrim tour", "pilgrim-tour.html"], ["Live Tour and Event", "live-tour.html"]
   ];
   var photoCount = 45;
