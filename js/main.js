@@ -1,5 +1,6 @@
 (function () {
   "use strict";
+
   var phone = "918988928171";
   var phoneDisplay = "+91 89889 28171";
   var email = "trackvista446@gmail.com";
