@@ -216,7 +216,7 @@
     },
     stay: {
       title: "Stay in Himachal",
-      phrase: "Stay close<br><em>to what brought you.</em>',
+      phrase: "Stay close<br><em>to what brought you.</em>",
       description: "Explore riverside camps, wooden cottages, homestays and trailhead base-camp options across Himachal.",
       intro: "A good base changes the whole trip. Tell us which valley you’re exploring and what kind of stay you’re after; we’ll check options and availability directly.",
       image: "photo-1445019980597-93fa8acb246c", gallery: ["photo-1449158743715-0a90ebb6d2d8","photo-1505693416388-ac5ce068fe85","photo-1470770841072-f978cf4d019e"], localGallery: [2,10,34],
