@@ -10,7 +10,7 @@
     ["Honeymoon package", "honeymoon.html"], ["Solo travel", "solo-travel.html"],
     ["Trekking", "trekking.html"], ["Hiking", "hiking.html"], ["Stay", "stay.html"],
     ["Taxi", "taxi.html"], ["Bus", "bus.html"], ["Educational tour", "educational-tour.html"],
-    ["Pilgrim tour", "pilgrim-tour.html"], ["Live tour", "live-tour.html"]
+    ["Pilgrim tour", "pilgrim-tour.html"], ["Live tour and event", "live-tour.html"]
   ];
   var photoCount = 45;
   var mediaGallery = document.getElementById("media-gallery");
@@ -214,7 +214,7 @@
       directory: true, pricing: true
     },
     stay: {
-      title: "Stay in Himachal", phrase: "Stay close<br><em>to what brought you.</em>",
+      title: "Stay in Himachal", phrase: "Stay close<br><em>to what brought you.</em>',
       description: "Explore riverside camps, wooden cottages, homestays and trailhead base-camp options across Himachal.",
       intro: "A good base changes the whole trip. Tell us which valley you’re exploring and what kind of stay you’re after; we’ll check options and availability directly.",
       image: "photo-1445019980597-93fa8acb246c", gallery: ["photo-1449158743715-0a90ebb6d2d8","photo-1505693416388-ac5ce068fe85","photo-1470770841072-f978cf4d019e"], localGallery: [2,10,34],
@@ -259,13 +259,13 @@
       action: "Ask about a Himachal pilgrim journey"
     },
     "live-tour": {
-      title: "Live mountain updates", phrase: "The mountains,<br><em>as they are today.</em>",
-      description: "Ask about seasonal weather and snow conditions, preview a route virtually, or customize a trip with us live on WhatsApp.",
-      intro: "Mountain conditions change. Message us for a fresh conversation about the season, a route preview and what might fit your travel window.",
+      title: "Live tours and events", phrase: "The mountains,<br><em>as they are today.</em>",
+      description: "Ask about seasonal weather and snow conditions, discover current mountain events, preview a route virtually, or customize a trip with us live on WhatsApp.",
+      intro: "Mountain conditions and event schedules change. Message us for a fresh conversation about the season, a route preview, current live events and what might fit your travel window.",
       image: "photo-1470770841072-f978cf4d019e", gallery: ["photo-1464822759023-fed622ff2c3b","photo-1501785888041-af3ef285b470","photo-1551632811-561732d1e306"], localGallery: [12,22,33],
-      features: ["Seasonal weather discussion","Snow and access inquiries","Virtual trail preview by conversation","Live trip customization","Current route confirmation","WhatsApp-first planning"],
-      details: [["Ask for current context","Share your valley, dates and route. We can discuss what to check, but conditions should always be reconfirmed close to departure."],["Preview before you go","Ask about photos, route details or a planning call over WhatsApp. No live camera feed or real-time sensor data is promised."],["Make a plan together","Share the group, dates and what you want to experience; itinerary and availability are confirmed directly."]],
-      action: "Ask for a current Himachal route update or trip preview",
+      features: ["Seasonal weather discussion","Snow and access inquiries","Live tour and route planning","Current live event listings","Kalga New Year Party · 30 Dec – 1 Jan","WhatsApp-first planning"],
+      details: [["Ask for current context","Share your valley, dates and route. We can discuss what to check, but conditions should always be reconfirmed close to departure."],["Explore live events","Ask about current events, including the Kalga New Year Party from 30 Dec to 1 Jan, availability, passes, stay options and inclusions."],["Preview before you go","Ask about photos, route details or a planning call over WhatsApp. No live camera feed or real-time sensor data is promised."],["Make a plan together","Share the group, dates and what you want to experience; itinerary and availability are confirmed directly."]],
+      action: "Ask about live tours, live events or the Kalga New Year Party",
       videoGallery: true
     }
   };
@@ -307,8 +307,16 @@
       itinerary: [["Check season & access", "Confirm opening status, route conditions, permits and physical requirements for your destination."], ["Travel to the confirmed start", "Agree transport, accommodation and any local support as separate quoted items."], ["Complete the pilgrimage", "Follow the current local guidance and confirmed return plan; longer treks use a custom itinerary."]]
     },
     "live-tour": {
-      options: [["Season check-in", "Ask for a current planning conversation about your valley, dates and route."], ["Virtual trail preview", "Request available route photos and details before choosing a trip."], ["Custom live planning", "Share your group and travel window to shape a route and inquiry together."]],
-      itinerary: [["Send your dates & area", "Share the valley, route idea and when you expect to travel."], ["Review current context", "Discuss seasonal considerations and what to reconfirm close to departure."], ["Build the inquiry", "Agree a suitable trip outline and send your specific booking request by WhatsApp or email."]]
+      options: [
+        ["Season check-in", "Ask for a current planning conversation about your valley, dates and route."],
+        ["Live event calendar", "Ask about current events, including the Kalga New Year Party from 30 Dec to 1 Jan."],
+        ["Custom live planning", "Share your group and travel window to shape a tour, event stay or booking inquiry together."]
+      ],
+      itinerary: [
+        ["Send your dates & area", "Share the valley, route idea, event interest and when you expect to travel."],
+        ["Review current context", "Discuss seasonal considerations, event availability and what to reconfirm close to departure."],
+        ["Build the inquiry", "Agree a suitable tour or event outline and send your specific booking request by WhatsApp or email."]
+      ]
     }
   };
   var trailData = [
@@ -329,8 +337,9 @@
 
   function renderServicePage() {
     var key = document.body.dataset.service;
+    var serviceKey = key === "live-event" || key === "liveEvent" || key === "live-tour" || key === "liveTour" ? "live-tour" : key;
     var root = document.getElementById("service-content");
-    var data = serviceData[key];
+    var data = serviceData[serviceKey];
     if (!root || !data) return;
     var imgUrl = function (id, width) { return "https://images.unsplash.com/" + id + "?auto=format&fit=crop&w=" + width + "&q=85"; };
     var detailPage = '<section class="detail-hero"><div class="detail-hero-image" style="background-image:linear-gradient(90deg,#091c1320,#091c1300),url(\'' + imgUrl(data.image, 2000) + '\')"></div><div class="detail-hero-content"><p class="eyebrow">Track Vista · Himachal Pradesh</p><h1>' + data.phrase + '</h1><p>' + data.description + '</p><a class="button button-amber" data-wa="' + escapeAttr(data.action) + '" href="#">Inquire on WhatsApp <span>↗</span></a> <a class="text-link text-link-light" href="#booking">Use the booking form ↓</a></div></section>' +
@@ -340,7 +349,7 @@
     if (data.videoGallery) detailPage += renderVideoGallery();
     if (data.pricing) detailPage += '<section class="service-pricing" id="pricing"><div class="detail-section-title"><div><p class="eyebrow">Trail day rates</p><h2>Price the route <em>honestly.</em></h2></div><p class="disclaimer-note">Prices apply only to confirmed trails under 10 km round trip. 10–15 km routes receive a custom WhatsApp quote.</p></div>' + renderPriceCards() + renderInclusions() + '</section><section class="estimator-section service-estimator" id="estimator"><div class="wrap estimator-layout"><div class="estimator-copy"><p class="eyebrow">Plan the essentials</p><h2>Estimate a trail<br><em>day.</em></h2><p>Choose the confirmed route option to see the per-day estimate.</p></div><div id="price-estimator" class="estimator-card glass-panel"></div></div></section>';
     detailPage += '<section class="service-highlights"><div class="detail-section-title"><div><h2>Service <em>highlights.</em></h2></div></div><ul>' + data.features.map(function (feature) { return '<li>' + feature + '</li>'; }).join("") + '</ul></section>';
-    detailPage += '<section class="service-plan-section"><div class="detail-section-title"><div><h2>Options & a <em>sample plan.</em></h2></div><p>Illustrative only. Dates, availability, duration, inclusions and pricing are confirmed in your written quote.</p></div><div class="service-plan-grid"><div><h3>Ways to shape your trip</h3><ul class="service-option-list">' + servicePlans[key].options.map(function (option) { return '<li><strong>' + option[0] + '</strong><span>' + option[1] + '</span></li>'; }).join("") + '</ul></div><div><h3>Sample itinerary</h3><ol class="service-itinerary-list">' + servicePlans[key].itinerary.map(function (step) { return '<li><strong>' + step[0] + '</strong><span>' + step[1] + '</span></li>'; }).join("") + '</ol></div></div></section>';
+    detailPage += '<section class="service-plan-section"><div class="detail-section-title"><div><h2>Options & a <em>sample plan.</em></h2></div><p>Illustrative only. Dates, availability, duration, inclusions and pricing are confirmed in your written quote.</p></div><div class="service-plan-grid"><div><h3>Ways to shape your trip</h3><ul class="service-option-list">' + servicePlans[serviceKey].options.map(function (option) { return '<li><strong>' + option[0] + '</strong><span>' + option[1] + '</span></li>'; }).join("") + '</ul></div><div><h3>Sample itinerary</h3><ol class="service-itinerary-list">' + servicePlans[serviceKey].itinerary.map(function (step) { return '<li><strong>' + step[0] + '</strong><span>' + step[1] + '</span></li>'; }).join("") + '</ol></div></div></section>';
     detailPage += '<div class="detail-accordions"><div class="detail-section-title detail-section-wide"><div><p class="eyebrow">The useful details</p><h2>A good plan starts with<br><em>a conversation.</em></h2></div></div>' + data.details.map(function (item) { return '<details><summary>' + item[0] + '</summary><p>' + item[1] + '</p></details>'; }).join("") + '</div><div class="detail-contact" id="booking"><div><p class="eyebrow">Start the conversation</p><h2>Tell us what<br><em>you have in mind.</em></h2><p>Send your trip details directly to Track Vista by WhatsApp or email.</p><p class="contact-rule">' + phoneDisplay + ' · WhatsApp Messages Only (No Calls)</p><p><a href="mailto:' + email + '">' + email + '</a></p></div><form class="booking-form" data-booking-form><div class="field"><label for="guest-name">Your name</label><input id="guest-name" name="name" autocomplete="name" required></div><div class="field"><label for="guest-count">Travelers</label><input id="guest-count" name="travelers" type="number" min="1" value="2" required></div><div class="field"><label for="trip-date">Preferred date</label><input id="trip-date" name="date" type="date"></div><div class="field"><label for="guest-email">Email (optional)</label><input id="guest-email" name="email" type="email" autocomplete="email"></div><div class="field field-full"><label for="trip-notes">What should we know?</label><textarea id="trip-notes" name="notes" placeholder="Your route, dates, questions or trip idea"></textarea></div><button class="button button-amber field-full" type="submit">Continue on WhatsApp <span>↗</span></button><a class="button button-outline field-full" data-booking-email href="mailto:' + email + '?subject=' + encodeURIComponent("Track Vista inquiry: " + data.title) + '">Send inquiry by email</a><p class="contact-rule field-full">WhatsApp Messages Only (No Calls)</p></form></div></div></section>';
     root.innerHTML = detailPage;
     if (!data.pricing) {
