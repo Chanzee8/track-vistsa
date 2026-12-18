@@ -63,68 +63,80 @@
   ];
 
   function renderHeader() {
-    var host = document.getElementById("site-header");
-    if (!host) return;
-    var isSolid = Boolean(document.body.dataset.service && document.body.dataset.service !== "gallery");
-    host.innerHTML =
-      '<header class="site-header' + (isSolid ? " header-solid" : "") + '">' +
-        '<div class="wrap nav-bar">' +
-          '<a class="brand" href="' + rootPrefix + 'index.html">' +
-            '<img class="brand-logo" src="' + rootPrefix + 'assets/images/track-vista-logo.webp" alt="Track Vista logo">' +
-            '<span>Track Vista</span>' +
-          '</a>' +
-          '<button class="nav-toggle" type="button" aria-expanded="false" aria-label="Toggle menu">Menu</button>' +
-          '<nav class="nav-links" aria-label="Primary">' +
-            '<a href="' + rootPrefix + 'index.html">Home</a>' +
-            '<a href="' + pagesPrefix + 'trekking.html">Treks</a>' +
-            '<a href="' + pagesPrefix + 'stay.html">Stays</a>' +
-            '<a href="' + pagesPrefix + 'taxi.html">Taxi</a>' +
-            '<a href="' + pagesPrefix + 'live-tour.html">Live Events</a>' +
-            '<a href="' + pagesPrefix + 'gallery.html">Gallery</a>' +
-          '</nav>' +
-        '</div>' +
-      '</header>';
+    try {
+      var host = document.getElementById("site-header");
+      if (!host) return;
+      var service = document.body && document.body.dataset ? document.body.dataset.service : "";
+      var isSolid = Boolean(service && service !== "gallery");
 
-    var header = host.querySelector(".site-header");
-    var toggle = host.querySelector(".nav-toggle");
-    var nav = host.querySelector(".nav-links");
-    if (toggle && nav) {
-      toggle.addEventListener("click", function () {
-        var open = nav.classList.toggle("is-open");
-        toggle.setAttribute("aria-expanded", String(open));
-      });
-    }
-    if (!isSolid) {
-      var onScroll = function () { header.classList.toggle("is-scrolled", window.scrollY > 30); };
-      window.addEventListener("scroll", onScroll, { passive: true });
-      onScroll();
+      host.innerHTML =
+        '<header class="site-header' + (isSolid ? " header-solid" : "") + '" style="position:fixed;top:0;left:0;right:0;z-index:1000;opacity:1;visibility:visible;">' +
+          '<div class="wrap nav-bar">' +
+            '<a class="brand" href="' + rootPrefix + 'index.html">' +
+              '<img class="brand-logo" src="' + rootPrefix + 'assets/images/track-vista-logo.webp" alt="Track Vista logo">' +
+              '<span>Track Vista</span>' +
+            '</a>' +
+            '<button class="nav-toggle" type="button" aria-expanded="false" aria-label="Toggle menu">Menu</button>' +
+            '<nav class="nav-links" aria-label="Primary">' +
+              '<a href="' + rootPrefix + 'index.html">Home</a>' +
+              '<a href="' + pagesPrefix + 'trekking.html">Treks</a>' +
+              '<a href="' + pagesPrefix + 'stay.html">Stays</a>' +
+              '<a href="' + pagesPrefix + 'taxi.html">Taxi</a>' +
+              '<a href="' + pagesPrefix + 'live-tour.html">Live Events</a>' +
+              '<a href="' + pagesPrefix + 'gallery.html">Gallery</a>' +
+            '</nav>' +
+          '</div>' +
+        '</header>';
+
+      var header = host.querySelector(".site-header");
+      var toggle = host.querySelector(".nav-toggle");
+      var nav = host.querySelector(".nav-links");
+      if (toggle && nav) {
+        toggle.addEventListener("click", function () {
+          var open = nav.classList.toggle("is-open");
+          toggle.setAttribute("aria-expanded", String(open));
+        });
+      }
+      if (header && !isSolid) {
+        var onScroll = function () {
+          header.classList.toggle("is-scrolled", window.scrollY > 30);
+        };
+        window.addEventListener("scroll", onScroll, { passive: true });
+        onScroll();
+      }
+    } catch (err) {
+      console.error("Header render error:", err);
     }
   }
 
   function renderFooter() {
-    var host = document.getElementById("site-footer");
-    if (!host) return;
-    host.innerHTML =
-      '<footer class="site-footer">' +
-        '<div class="wrap footer-grid">' +
-          '<div>' +
-            '<h4>Track Vista</h4>' +
-            '<p>Local-led Himalayan treks, stays, transport, and seasonal events across Himachal Pradesh.</p>' +
-            '<p>WhatsApp: <a href="https://wa.me/' + phone + '" target="_blank" rel="noopener noreferrer">+91 89889 28171</a><br>Email: trackvista446@gmail.com</p>' +
+    try {
+      var host = document.getElementById("site-footer");
+      if (!host) return;
+      host.innerHTML =
+        '<footer class="site-footer">' +
+          '<div class="wrap footer-grid">' +
+            '<div>' +
+              '<h4>Track Vista</h4>' +
+              '<p>Local-led Himalayan treks, stays, transport, and seasonal events across Himachal Pradesh.</p>' +
+              '<p>WhatsApp: <a href="https://wa.me/' + phone + '" target="_blank" rel="noopener noreferrer">+91 89889 28171</a><br>Email: trackvista446@gmail.com</p>' +
+            '</div>' +
+            '<div><h4>Services</h4><ul>' +
+              serviceLinks.slice(0, 6).map(function (item) {
+                return '<li><a href="' + pagesPrefix + item[1] + '">' + item[0] + '</a></li>';
+              }).join("") +
+            '</ul></div>' +
+            '<div><h4>Explore</h4><ul>' +
+              serviceLinks.slice(6).map(function (item) {
+                return '<li><a href="' + pagesPrefix + item[1] + '">' + item[0] + '</a></li>';
+              }).join("") +
+            '</ul></div>' +
           '</div>' +
-          '<div><h4>Services</h4><ul>' +
-            serviceLinks.slice(0, 6).map(function (item) {
-              return '<li><a href="' + pagesPrefix + item[1] + '">' + item[0] + '</a></li>';
-            }).join("") +
-          '</ul></div>' +
-          '<div><h4>Explore</h4><ul>' +
-            serviceLinks.slice(6).map(function (item) {
-              return '<li><a href="' + pagesPrefix + item[1] + '">' + item[0] + '</a></li>';
-            }).join("") +
-          '</ul></div>' +
-        '</div>' +
-        '<div class="wrap footer-bottom">© ' + new Date().getFullYear() + ' Track Vista · Himachal Pradesh</div>' +
-      '</footer>';
+          '<div class="wrap footer-bottom">© ' + new Date().getFullYear() + ' Track Vista · Himachal Pradesh</div>' +
+        '</footer>';
+    } catch (err) {
+      console.error("Footer render error:", err);
+    }
   }
 
   function wireWhatsAppLinks() {
@@ -146,13 +158,17 @@
 
     function openLightbox(item) {
       if (!lightbox || !lbImg || !lbVid) return;
-      lbCap.textContent = item.caption;
+      if (lbCap) lbCap.textContent = item.caption;
       if (item.type === "video") {
         lbImg.hidden = true;
         lbVid.hidden = false;
         lbVid.src = item.src;
         lbVid.muted = true;
-        if (soundBtn) { soundBtn.hidden = false; soundBtn.textContent = "Turn sound on"; soundBtn.setAttribute("aria-pressed", "false"); }
+        if (soundBtn) {
+          soundBtn.hidden = false;
+          soundBtn.textContent = "Turn sound on";
+          soundBtn.setAttribute("aria-pressed", "false");
+        }
         lbVid.play().catch(function () {});
       } else {
         lbVid.pause();
@@ -163,7 +179,9 @@
         lbImg.alt = item.caption;
         if (soundBtn) soundBtn.hidden = true;
       }
-      lightbox.showModal();
+      if (typeof lightbox.showModal === "function") {
+        lightbox.showModal();
+      }
     }
 
     function render(filter) {
@@ -205,13 +223,13 @@
 
     if (lbClose && lightbox) {
       lbClose.addEventListener("click", function () {
-        lbVid.pause();
-        lightbox.close();
+        if (lbVid) lbVid.pause();
+        if (typeof lightbox.close === "function") lightbox.close();
       });
       lightbox.addEventListener("click", function (e) {
         if (e.target === lightbox) {
-          lbVid.pause();
-          lightbox.close();
+          if (lbVid) lbVid.pause();
+          if (typeof lightbox.close === "function") lightbox.close();
         }
       });
     }
@@ -227,12 +245,18 @@
     render("all");
   }
 
-  document.addEventListener("DOMContentLoaded", function () {
+  function initAll() {
     renderHeader();
     renderFooter();
     wireWhatsAppLinks();
     initGallery();
     var preloader = document.querySelector(".preloader");
     if (preloader) preloader.classList.add("is-done");
-  });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initAll);
+  } else {
+    initAll();
+  }
 }());
