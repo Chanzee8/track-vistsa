@@ -686,6 +686,26 @@ a {
     border-radius: var(--radius);
 }
 
+.gallery-card,
+.gallery-lightbox-figure,
+.live-tour-event-layout {
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+}
+
+.gallery-card img,
+.gallery-card video,
+.gallery-lightbox-image,
+.gallery-lightbox-video,
+.live-tour-image {
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+    -webkit-user-drag: none;
+    pointer-events: auto;
+}
+
 .live-tour-event-copy {
     display: grid;
     gap: 1.25rem;
@@ -836,7 +856,7 @@ a {
     margin-bottom: 0.75rem;
 }
 
-.gallery-lightbox-close, .gallery-sound-toggle {
+.gallery-lightbox-close {
     background: rgba(255,255,255,0.14);
     color: #fff;
     border: 1px solid rgba(255,255,255,0.28);

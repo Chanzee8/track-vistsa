@@ -69,12 +69,11 @@
     <dialog class="gallery-lightbox" id="gallery-lightbox" aria-label="Himachal media viewer">
         <div class="gallery-lightbox-inner">
             <div class="gallery-lightbox-controls">
-                <button class="gallery-sound-toggle" id="gallery-sound-toggle" type="button" aria-pressed="false" hidden>Turn sound on</button>
                 <button class="gallery-lightbox-close" type="button" aria-label="Close media viewer">Close <span aria-hidden="true">×</span></button>
             </div>
             <figure class="gallery-lightbox-figure">
-                <img class="gallery-lightbox-image" id="gallery-lightbox-image" alt="" hidden>
-                <video class="gallery-lightbox-video" id="gallery-lightbox-video" controls muted loop playsinline preload="metadata" poster="../assets/images/himachal/himachal-01.jpg" hidden></video>
+                <img class="gallery-lightbox-image" id="gallery-lightbox-image" alt="" draggable="false" hidden>
+                <video class="gallery-lightbox-video" id="gallery-lightbox-video" controls muted loop playsinline disableRemotePlayback controlsList="nodownload noplaybackrate noremoteplayback" preload="metadata" poster="../assets/images/himachal/himachal-01.jpg" hidden></video>
                 <figcaption class="gallery-lightbox-caption" id="gallery-lightbox-caption"></figcaption>
             </figure>
         </div>
