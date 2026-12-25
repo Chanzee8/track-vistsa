@@ -406,11 +406,13 @@ a {
 
 .trail-grid {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
     gap: 1.25rem;
 }
 
 .trail-card {
+    display: flex;
+    flex-direction: column;
     background: rgba(255,255,255,0.06);
     border: 1px solid rgba(255,255,255,0.14);
     border-radius: var(--radius);
@@ -418,13 +420,180 @@ a {
     color: #fff;
 }
 
-    .trail-card img {
-        width: 100%;
-        height: 240px;
-        object-fit: cover;
-    }
+.trail-card img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+    -webkit-user-drag: none;
+    pointer-events: auto;
+}
+
+.trail-image-slider {
+    position: relative;
+    background: rgba(0, 0, 0, 0.12);
+    touch-action: pan-y;
+}
+
+.trail-slider-frame {
+    width: 100%;
+    overflow: hidden;
+}
+
+.trail-slide-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    opacity: 0;
+    transform: translateX(0.35rem);
+    transition: opacity 220ms ease, transform 220ms ease;
+}
+
+.trail-slide-image.is-visible {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.trail-image-caption {
+    margin: 0;
+    padding: 0.45rem 0.65rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    color: rgba(255, 255, 255, 0.76);
+    font-size: 0.78rem;
+    line-height: 1.4;
+    text-align: center;
+}
+
+.trail-slider-arrow {
+    position: absolute;
+    top: 50%;
+    z-index: 1;
+    display: grid;
+    width: 2.25rem;
+    height: 2.25rem;
+    place-items: center;
+    padding: 0;
+    border: 1px solid rgba(255, 255, 255, 0.75);
+    border-radius: 50%;
+    background: rgba(15, 34, 24, 0.76);
+    color: #fff;
+    font: inherit;
+    font-size: 1.65rem;
+    line-height: 1;
+    cursor: pointer;
+    transform: translateY(-50%);
+}
+
+.trail-slider-arrow:hover,
+.trail-slider-arrow:focus-visible {
+    background: var(--amber);
+    color: var(--text);
+}
+
+.trail-slider-previous {
+    left: 0.65rem;
+}
+
+.trail-slider-next {
+    right: 0.65rem;
+}
+
+.trail-slider-dots {
+    display: flex;
+    justify-content: center;
+    gap: 0.45rem;
+    padding: 0.7rem 0.5rem;
+}
+
+.trail-slider-dot {
+    width: 0.55rem;
+    height: 0.55rem;
+    padding: 0;
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    border-radius: 50%;
+    background: transparent;
+    cursor: pointer;
+}
+
+.trail-slider-dot.is-active {
+    background: var(--amber);
+    border-color: var(--amber);
+}
+
+.trail-image-slider.is-unavailable {
+    display: grid;
+    min-height: 180px;
+    place-items: center;
+}
+
+.route-image-placeholder {
+    max-width: 24rem;
+    margin: 0;
+    padding: 1.75rem 1rem;
+    color: rgba(255, 255, 255, 0.82);
+    text-align: center;
+    font-size: 0.92rem;
+}
+
+.route-gallery-note {
+    margin: 1.25rem 0 2.25rem;
+    padding: 1rem 1.15rem;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 0.75rem;
+    background: rgba(255, 255, 255, 0.06);
+    color: rgba(255, 255, 255, 0.88);
+    line-height: 1.65;
+}
+
+.trail-category + .trail-category {
+    margin-top: 3.5rem;
+}
+
+.trail-category-heading {
+    margin-bottom: 1.25rem;
+}
+
+.trail-topline {
+    align-items: flex-start;
+}
+
+.trail-type-badge {
+    flex: 0 0 auto;
+    padding: 0.2rem 0.65rem;
+    border-radius: 999px;
+    background: var(--amber);
+    color: var(--text);
+    font-weight: 700;
+}
+
+.trail-facts {
+    display: grid;
+    gap: 0.35rem;
+    margin: 0.85rem 0;
+    font-size: 0.9rem;
+}
+
+.trail-facts strong {
+    color: var(--amber);
+}
+
+.trail-highlight {
+    flex: 1;
+}
+
+.trail-info .button {
+    align-self: flex-start;
+    margin-top: 0.75rem;
+}
 
 .trail-info {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
     padding: 1.2rem;
 }
 

@@ -36,7 +36,7 @@
             eyebrow: "Guided trails · Himachal Pradesh",
             title: "Trekking in Himachal",
             description: "Explore local-led mountain routes with clear inclusions, route-specific pricing, and a plan confirmed with your guide.",
-            image: "assets/images/himachal/himachal-06.jpg",
+            image: "assets/images/himachal/himachal-pics%20(2).jpg",
             highlights: [
                 ["Short trail days", "Choose a confirmed route and turnaround suited to your group and the day."],
                 ["Local mountain guides", "Walk with a certified local guide who can adapt to trail and weather conditions."],
@@ -47,7 +47,7 @@
             eyebrow: "A day on the trail",
             title: "Hiking in Himachal",
             description: "Find a manageable day hike with a local guide, a confirmed route, and time to enjoy the mountain scenery.",
-            image: "assets/images/himachal/himachal-07.jpg",
+            image: "assets/images/himachal/himachal-pics%20(7).jpg",
             highlights: [
                 ["Choose your pace", "Discuss distance, difficulty, and turnaround before setting out."],
                 ["Local route support", "Get guidance on trail conditions, timing, and what to carry."],
@@ -58,7 +58,7 @@
             eyebrow: "Make the valley your base",
             title: "Stays in Himachal",
             description: "Ask about homestays, cottages, camps, and practical places to stay near the valleys and trails you want to explore.",
-            image: "assets/images/himachal/himachal-10.jpg",
+            image: "assets/images/himachal/Manali.jpg",
             highlights: [
                 ["Mountain homestays", "Find a comfortable local base for a slower visit."],
                 ["Cottages and camps", "Ask about seasonal options and the facilities available."],
@@ -69,7 +69,7 @@
             eyebrow: "The road into the mountains",
             title: "Taxi in Himachal",
             description: "Coordinate private road transport to Himachal valleys, trailheads, and stays with a vehicle suited to your group.",
-            image: "assets/images/himachal/himachal-03.jpg",
+            image: "assets/images/transport/Transport%20(1).jpg",
             highlights: [
                 ["Choose a vehicle", "Ask about sedan, Innova Crysta, or Tempo Traveller options."],
                 ["Plan your route", "Share pickup, destination, and travel dates for a tailored inquiry."],
@@ -80,7 +80,7 @@
             eyebrow: "Plan the longer connection",
             title: "Bus connections in Himachal",
             description: "Get help thinking through intercity and Volvo bus connections as part of your Himachal journey.",
-            image: "assets/images/himachal/himachal-05.jpg",
+            image: "assets/images/transport/Transport%20(2).jpg",
             highlights: [
                 ["Intercity connections", "Discuss bus routes between your arrival point and the mountains."],
                 ["Last-mile planning", "Coordinate onward travel to your stay or trailhead."],
@@ -91,7 +91,7 @@
             eyebrow: "Travel at your own pace",
             title: "Solo travel in Himachal",
             description: "Shape a solo trip around your interests, budget, and pace, with local help for stays, routes, and connections.",
-            image: "assets/images/himachal/himachal-08.jpg",
+            image: "assets/images/himachal/himachal-pics%20(8).jpg",
             highlights: [
                 ["Flexible trip ideas", "Build an itinerary around the valleys and experiences that interest you."],
                 ["Local support", "Ask about practical stays, trail options, and getting around."],
@@ -102,7 +102,7 @@
             eyebrow: "A slower kind of getaway",
             title: "Honeymoon in Himachal",
             description: "Plan a thoughtful mountain escape with time for scenic drives, comfortable stays, and the places you want to discover together.",
-            image: "assets/images/himachal/himachal-02.jpg",
+            image: "assets/images/Honeymoon.jpg",
             highlights: [
                 ["Choose your setting", "Explore ideas around Shimla, Manali, Kullu, or Dalhousie."],
                 ["Stay and travel", "Coordinate accommodation and transport around your dates."],
@@ -113,7 +113,7 @@
             eyebrow: "Journeys with meaning",
             title: "Pilgrim tours in Himachal",
             description: "Plan a spiritual journey with route, travel, and timing details discussed before you set out.",
-            image: "assets/images/himachal/himachal-01.jpg",
+            image: "assets/images/himachal/Manimahesh.jpg",
             highlights: [
                 ["Talk through the route", "Ask about destinations including Churdhar, Manimahesh, and Manikaran Sahib."],
                 ["Plan around conditions", "Confirm access, season, and itinerary details for your dates."],
@@ -124,7 +124,7 @@
             eyebrow: "Bring the classroom outside",
             title: "Educational tours in Himachal",
             description: "Plan a group visit focused on Himalayan ecology, local culture, and outdoor learning.",
-            image: "assets/images/himachal/himachal-09.jpg",
+            image: "assets/images/himachal/Bharmaour%20(1).jpg",
             highlights: [
                 ["Learning in the field", "Shape activities around ecology, landscape, and local culture."],
                 ["Group planning", "Share your group size, age range, and learning goals."],
@@ -135,7 +135,7 @@
             eyebrow: "Seasonal updates · Live events",
             title: "Live tours and events",
             description: "Ask about seasonal weather, trail access, and the Manali January Special Tour for a 24-person group.",
-            image: "assets/images/himachal/himachal-05.jpg",
+            image: "assets/images/himachal/Manali%20(2).jpg",
             highlights: [
                 ["Current conditions", "Check seasonal weather, snow, and access before you travel."],
                 ["Live trail previews", "Ask about available virtual and on-the-ground updates."],
@@ -144,192 +144,154 @@
         },
     };
 
-    var galleryMedia = [
+    var galleryPhotoGroups = [
         {
-            type: "image",
-            src: rootPrefix + "assets/images/himachal/himachal-01.jpg",
-            category: "treks",
-            caption: "Snow-covered hilltop shrine under clear Himachal skies.",
-        },
-        {
-            type: "image",
-            src: rootPrefix + "assets/images/himachal/himachal-02.jpg",
+            folder: "himachal",
             category: "drives",
-            caption: "Winter hillside town dusted with fresh snow.",
+            captionPrefix: "Himachal scenery",
+            files: [
+                "Bharmaour (1).jpg", "Bharmaour (2).jpg",
+                "chitkul (1).JPG", "chitkul (2).JPG", "chitkul (3).JPG", "chitkul (4).JPG",
+                "kinnaur (2).jpg", "kinnaur (3).jpg", "kinnaur (4).jpg", "kinnaur (5).jpg", "kinnaur (6).jpg", "kinnaur (7).jpg",
+                "kullu.jpg", "Manali (2).jpg", "Manali.jpg",
+                "Shimla (1).jpg", "Shimla (2).jpg", "Shimla (3).jpg", "Shimla .JPG",
+                "Spiti (2).jpg", "Spiti.jpg",
+            ],
         },
         {
-            type: "image",
-            src: rootPrefix + "assets/images/himachal/himachal-03.jpg",
-            category: "drives",
-            caption: "Snow-lined mountain lane beneath frosted trees.",
-        },
-        {
-            type: "image",
-            src: rootPrefix + "assets/images/himachal/himachal-04.jpg",
-            category: "drives",
-            caption: "Snowy ridge and church beneath blue winter sky.",
-        },
-        {
-            type: "image",
-            src: rootPrefix + "assets/images/himachal/himachal-05.jpg",
+            folder: "himachal",
             category: "treks",
-            caption: "Green terraced hills and ridge views in Himachal.",
+            captionPrefix: "Himachal route scenery",
+            files: [
+                "chandernahan (2).jpg", "chandernahan. (1).jpg", "chandernahan. (2).jpg",
+                "chandernahan. (3).jpg", "chandernahan. (4).jpg", "chandernahan. (5).jpg",
+                "chandernahan. (6).jpg", "chandernahan..jpg", "chandernahan.JPG",
+                "churdhar (1).jpg", "churdhar (2).jpg", "churdhar (3).jpg", "churdhar.jpg",
+                "glen-nature-trails.jpg", "hatu-peak.jpg",
+                "himachal-pics (1).jpg", "himachal-pics (2).jpg", "himachal-pics (3).jpg",
+                "himachal-pics (4).jpg", "himachal-pics (5).jpg", "himachal-pics (6).jpg",
+                "himachal-pics (7).jpg", "himachal-pics (8).jpg", "himachal-pics (9).jpg",
+                "himachal-pics (10).jpg", "himachal-pics (11).jpg", "himachal-pics (12).jpg",
+                "himachal-pics (13).jpg", "himachal-pics (14).jpg", "himachal-pics (15).jpg",
+                "himachal-pics (16).jpg", "himachal-pics (17).jpg", "himachal-pics (18).jpg",
+                "himachal-pics (19).jpg", "himachal-pics (20).jpg", "himachal-pics (21).jpg",
+                "himachal-pics (22).jpg", "himachal-pics (23).jpg", "himachal-pics (24).jpg",
+                "himachal-pics (25).jpg", "himachal-pics (26).jpg",
+                "IMG_20190730_184326.jpg", "indrahar-pass.jpg", "kheerganga-lower.jpg",
+                "Manimahesh.jpg", "PANO_20190518_063315.jpg", "shali-tibba.jpg",
+                "tosh-kalga (1).jpg", "tosh-kalga (2).jpg",
+            ],
         },
         {
-            type: "image",
-            src: rootPrefix + "assets/images/himachal/himachal-06.jpg",
-            category: "treks",
-            caption: "High-altitude alpine meadow camp surrounded by ridges.",
+            folder: "Kalga",
+            category: "kalga",
+            captionPrefix: "Kalga winter scenery",
+            files: ["Kalga_2.jpeg", "Kalga_3.jpg", "Kalga_5.jpg", "Kalga_7.jpg"],
         },
-        {
-            type: "image",
-            src: rootPrefix + "assets/images/himachal/himachal-07.jpg",
-            category: "treks",
-            caption: "Dramatic rocky peaks rising above the valley.",
-        },
-        {
-            type: "image",
-            src: rootPrefix + "assets/images/himachal/himachal-08.jpg",
-            category: "treks",
-            caption: "Flock grazing across an open Himalayan pasture.",
-        },
-        {
-            type: "image",
-            src: rootPrefix + "assets/images/himachal/himachal-09.jpg",
-            category: "treks",
-            caption: "Wooden footbridge crossing a rocky mountain stream.",
-        },
-        {
-            type: "image",
-            src: rootPrefix + "assets/images/himachal/himachal-10.jpg",
-            category: "treks",
-            caption: "Traditional Kath-Kuni timber temple in the valley.",
-        },
+    ];
 
-        {
-            type: "image",
-            src: rootPrefix + "assets/images/Kalga/Kalga_1.jpg",
-            category: "kalga",
-            caption: "Winter morning prayer flags and snow-covered fence in Kalga.",
-        },
-        {
-            type: "image",
-            src: rootPrefix + "assets/images/Kalga/Kalga_2.jpeg",
-            category: "kalga",
-            caption: "Snowy trees and painted cottage exterior in Kalga.",
-        },
-        {
-            type: "image",
-            src: rootPrefix + "assets/images/Kalga/Kalga_3.jpg",
-            category: "kalga",
-            caption: "Prayer flags stretching above a snow-covered shelter in Kalga.",
-        },
-        {
-            type: "image",
-            src: rootPrefix + "assets/images/Kalga/Kalga_5.jpg",
-            category: "kalga",
-            caption: "Forest ridge and colorful prayer flags in Kalga winter.",
-        },
-        {
-            type: "image",
-            src: rootPrefix + "assets/images/Kalga/Kalga_6.jpg",
-            category: "kalga",
-            caption: "Frost-coated orchard branches against the blue dusk sky.",
-        },
-        {
-            type: "image",
-            src: rootPrefix + "assets/images/Kalga/Kalga_7.jpg",
-            category: "kalga",
-            caption: "Wooden ladder and mountain stay blanketed in snow.",
-        },
+    var galleryMedia = [];
+    galleryPhotoGroups.forEach(function (group) {
+        group.files.forEach(function (filename) {
+            var encodedPath = [group.folder, filename].map(encodeURIComponent).join("/");
+            galleryMedia.push({
+                type: "image",
+                src: rootPrefix + "assets/images/" + encodedPath,
+                category: group.category,
+                caption: group.captionPrefix + " — " + filename.replace(/\.[^.]+$/, ""),
+            });
+        });
+    });
+
+    galleryMedia.push(
         {
             type: "video",
             src: rootPrefix + "assets/videos/gallery/trackvista-reel-01.mp4",
-            poster: rootPrefix + "assets/images/himachal/himachal-01.jpg",
+            poster: rootPrefix + "assets/images/himachal/Manimahesh.jpg",
             category: "videos",
             caption: "Hilltop shrine with prayer flags and tridents.",
         },
         {
             type: "video",
             src: rootPrefix + "assets/videos/gallery/trackvista-reel-02.mp4",
-            poster: rootPrefix + "assets/images/himachal/himachal-09.jpg",
+            poster: rootPrefix + "assets/images/himachal/kullu.jpg",
             category: "videos",
             caption: "Mountain stream rushing over valley rocks.",
         },
         {
             type: "video",
             src: rootPrefix + "assets/videos/gallery/trackvista-reel-03.mp4",
-            poster: rootPrefix + "assets/images/himachal/himachal-03.jpg",
+            poster: rootPrefix + "assets/images/himachal/himachal-pics%20(1).jpg",
             category: "videos",
             caption: "Dusk walk along a pine-lined mountain trail.",
         },
         {
             type: "video",
             src: rootPrefix + "assets/videos/gallery/trackvista-reel-04.mp4",
-            poster: rootPrefix + "assets/images/himachal/himachal-02.jpg",
+            poster: rootPrefix + "assets/images/himachal/chitkul%20(1).JPG",
             category: "videos",
             caption: "Narrow-gauge mountain train crossing a bridge.",
         },
         {
             type: "video",
             src: rootPrefix + "assets/videos/gallery/trackvista-reel-05.mp4",
-            poster: rootPrefix + "assets/images/himachal/himachal-05.jpg",
+            poster: rootPrefix + "assets/images/himachal/himachal-pics%20(2).jpg",
             category: "videos",
             caption: "Night campfire glowing in the hills.",
         },
         {
             type: "video",
             src: rootPrefix + "assets/videos/gallery/trackvista-reel-06.mp4",
-            poster: rootPrefix + "assets/images/himachal/himachal-05.jpg",
+            poster: rootPrefix + "assets/images/himachal/himachal-pics%20(3).jpg",
             category: "videos",
             caption: "Low sunlight over a mountain hillside and basin.",
         },
         {
             type: "video",
             src: rootPrefix + "assets/videos/gallery/trackvista-reel-07.mp4",
-            poster: rootPrefix + "assets/images/himachal/himachal-08.jpg",
+            poster: rootPrefix + "assets/images/himachal/himachal-pics%20(4).jpg",
             category: "videos",
             caption: "Alpine meadow with grazing sheep.",
         },
         {
             type: "video",
             src: rootPrefix + "assets/videos/gallery/trackvista-reel-08.mp4",
-            poster: rootPrefix + "assets/images/himachal/himachal-06.jpg",
+            poster: rootPrefix + "assets/images/himachal/himachal-pics%20(5).jpg",
             category: "videos",
             caption: "Wide green ridge under overcast skies.",
         },
         {
             type: "video",
             src: rootPrefix + "assets/videos/gallery/trackvista-reel-09.mp4",
-            poster: rootPrefix + "assets/images/himachal/himachal-07.jpg",
+            poster: rootPrefix + "assets/images/himachal/himachal-pics%20(6).jpg",
             category: "videos",
             caption: "Walking across an open ridge overlooking mountain ranges.",
         },
         {
             type: "video",
             src: rootPrefix + "assets/videos/gallery/trackvista-reel-10.mp4",
-            poster: rootPrefix + "assets/images/himachal/himachal-10.jpg",
+            poster: rootPrefix + "assets/images/himachal/shali-tibba.jpg",
             category: "videos",
             caption: "Wooden mountain pavilion in a grassy clearing.",
         },
         {
             type: "video",
             src: rootPrefix + "assets/videos/gallery/trackvista-reel-11.mp4",
-            poster: rootPrefix + "assets/images/himachal/himachal-11.jpg",
+            poster: rootPrefix + "assets/images/himachal/Spiti.jpg",
             category: "videos",
             caption: "Himachal mountain scenery and field moments.",
         },
         {
             type: "video",
             src: rootPrefix + "assets/videos/gallery/trackvista-reel-12.mp4",
-            poster: rootPrefix + "assets/images/himachal/himachal-12.jpg",
+            poster: rootPrefix + "assets/images/himachal/Manali%20(2).jpg",
             category: "videos",
             caption: "Himachal landscapes from the Track Vista gallery.",
         },
         {
             type: "video",
             src: rootPrefix + "assets/videos/Kalga/Kalga.mp4",
-            poster: rootPrefix + "assets/images/Kalga/Kalga_1.jpg",
+            poster: rootPrefix + "assets/images/Kalga/Kalga_2.jpeg",
             category: "videos",
             caption: "Snowy mountain scenery from Kalga.",
         },
@@ -339,8 +301,8 @@
             poster: rootPrefix + "assets/images/Kalga/Kalga_3.jpg",
             category: "videos",
             caption: "Snow-covered Kalga valley.",
-        },
-    ];
+        }
+    );
 
     function renderHeader() {
         try {
@@ -455,7 +417,7 @@
         document.querySelectorAll("img[data-image-fallback]").forEach(function (img) {
             function useFallback() {
                 if (img.dataset.fallbackApplied) return;
-                console.warn("Event image could not be loaded: " + (img.currentSrc || img.src) + ". Using fallback image: " + img.dataset.imageFallback);
+                console.warn("Image could not be loaded: " + (img.currentSrc || img.src) + ". Using fallback image: " + img.dataset.imageFallback);
                 img.dataset.fallbackApplied = "true";
                 img.src = img.dataset.imageFallback;
             }
@@ -465,9 +427,143 @@
         });
     }
 
+    function initTrailSliders() {
+        document.querySelectorAll(".trail-image-slider").forEach(function (slider) {
+            var imagePaths;
+            try {
+                imagePaths = JSON.parse(slider.dataset.images || "[]");
+            } catch (error) {
+                console.error("Invalid route image list for " + slider.getAttribute("aria-label") + ".", error);
+                imagePaths = [];
+            }
+
+            if (!Array.isArray(imagePaths)) {
+                console.error("Route image list must be an array for " + slider.getAttribute("aria-label") + ".");
+                imagePaths = [];
+            }
+
+            imagePaths = imagePaths.filter(function (path) {
+                if (typeof path !== "string" || !path.trim()) {
+                    console.warn("Skipping an invalid route image path for " + slider.getAttribute("aria-label") + ".");
+                    return false;
+                }
+                return true;
+            });
+
+            var currentIndex = 0;
+            var touchStartX = null;
+
+            function showPlaceholder() {
+                slider.replaceChildren();
+                slider.classList.add("is-unavailable");
+                var placeholder = document.createElement("p");
+                placeholder.className = "route-image-placeholder";
+                placeholder.textContent = "Route images updating — contact us for latest photos.";
+                slider.appendChild(placeholder);
+            }
+
+            function moveSlide(direction) {
+                if (imagePaths.length < 2) return;
+                currentIndex = (currentIndex + direction + imagePaths.length) % imagePaths.length;
+                render();
+            }
+
+            function render() {
+                slider.replaceChildren();
+                slider.classList.remove("is-unavailable");
+
+                if (!imagePaths.length) {
+                    showPlaceholder();
+                    return;
+                }
+
+                var image = document.createElement("img");
+                image.className = "trail-slide-image";
+                image.alt = slider.getAttribute("aria-label") || "Route photo";
+                image.draggable = false;
+                image.loading = "lazy";
+                image.decoding = "async";
+                image.addEventListener("load", function () {
+                    image.classList.add("is-visible");
+                });
+                image.addEventListener("error", function () {
+                    console.warn("Route image could not be loaded: " + image.src + ". Showing the route photo placeholder.");
+                    showPlaceholder();
+                });
+
+                var frame = document.createElement("div");
+                frame.className = "trail-slider-frame";
+                frame.appendChild(image);
+                slider.appendChild(frame);
+                image.src = imagePaths[currentIndex];
+
+                if (slider.dataset.caption) {
+                    var caption = document.createElement("p");
+                    caption.className = "trail-image-caption";
+                    caption.textContent = slider.dataset.caption;
+                    slider.appendChild(caption);
+                }
+
+                if (imagePaths.length < 2) return;
+
+                var previous = document.createElement("button");
+                previous.type = "button";
+                previous.className = "trail-slider-arrow trail-slider-previous";
+                previous.setAttribute("aria-label", "Previous route photo");
+                previous.textContent = "‹";
+                previous.addEventListener("click", function () {
+                    moveSlide(-1);
+                });
+
+                var next = document.createElement("button");
+                next.type = "button";
+                next.className = "trail-slider-arrow trail-slider-next";
+                next.setAttribute("aria-label", "Next route photo");
+                next.textContent = "›";
+                next.addEventListener("click", function () {
+                    moveSlide(1);
+                });
+
+                var dots = document.createElement("div");
+                dots.className = "trail-slider-dots";
+                dots.setAttribute("role", "group");
+                dots.setAttribute("aria-label", "Choose route photo");
+                imagePaths.forEach(function (path, index) {
+                    var dot = document.createElement("button");
+                    dot.type = "button";
+                    dot.className = "trail-slider-dot" + (index === currentIndex ? " is-active" : "");
+                    dot.setAttribute("aria-label", "Show route photo " + (index + 1) + " of " + imagePaths.length);
+                    dot.setAttribute("aria-pressed", String(index === currentIndex));
+                    dot.addEventListener("click", function () {
+                        currentIndex = index;
+                        render();
+                    });
+                    dots.appendChild(dot);
+                });
+
+                slider.appendChild(previous);
+                slider.appendChild(next);
+                slider.appendChild(dots);
+            }
+
+            slider.addEventListener("touchstart", function (event) {
+                if (event.target instanceof Element && event.target.closest("button")) return;
+                touchStartX = event.changedTouches[0].clientX;
+            }, { passive: true });
+            slider.addEventListener("touchend", function (event) {
+                if (touchStartX === null) return;
+                var difference = event.changedTouches[0].clientX - touchStartX;
+                touchStartX = null;
+                if (Math.abs(difference) > 45) moveSlide(difference > 0 ? -1 : 1);
+            }, { passive: true });
+
+            render();
+        });
+    }
+
     function isProtectedMediaTarget(target) {
         return target instanceof Element && Boolean(target.closest(
-            ".gallery-card img, .gallery-card video, .gallery-lightbox img, .gallery-lightbox video, .live-tour-event img"
+            ".gallery-card img, .gallery-card video, .gallery-lightbox img, .gallery-lightbox video, .live-tour-event img, .trail-card img"
         ));
     }
 
@@ -699,6 +795,7 @@
         wireWhatsAppLinks();
         initMediaProtection();
         initImageFallbacks();
+        initTrailSliders();
         renderInclusions();
         initGallery();
         hidePreloader();
