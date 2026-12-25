@@ -134,12 +134,12 @@
         "live-tour": {
             eyebrow: "Seasonal updates · Live events",
             title: "Live tours and events",
-            description: "Ask about seasonal weather, trail access, live previews, and events happening in Himachal.",
-            image: "assets/images/Kalga/Kalga_1.jpg",
+            description: "Ask about seasonal weather, trail access, and the Manali January Special Tour for a 24-person group.",
+            image: "assets/images/himachal/himachal-05.jpg",
             highlights: [
                 ["Current conditions", "Check seasonal weather, snow, and access before you travel."],
                 ["Live trail previews", "Ask about available virtual and on-the-ground updates."],
-                ["Kalga New Year Party", "See event details, photos, and videos below."],
+                ["Manali January Special", "3 Nights & 4 Days · 24-person group · ₹6,599 per person."],
             ],
         },
     };
@@ -243,13 +243,6 @@
             caption: "Wooden ladder and mountain stay blanketed in snow.",
         },
         {
-            type: "image",
-            src: rootPrefix + "assets/images/Kalga/kalga_newyear_party_poster.jpg",
-            category: "kalga",
-            caption: "Kalga New Year Party poster · 30 Dec – 1 Jan.",
-        },
-
-        {
             type: "video",
             src: rootPrefix + "assets/videos/gallery/trackvista-reel-01.mp4",
             poster: rootPrefix + "assets/images/himachal/himachal-01.jpg",
@@ -280,7 +273,7 @@
         {
             type: "video",
             src: rootPrefix + "assets/videos/gallery/trackvista-reel-05.mp4",
-            poster: rootPrefix + "assets/images/Kalga/kalga_newyear_party_poster.jpg",
+            poster: rootPrefix + "assets/images/himachal/himachal-05.jpg",
             category: "videos",
             caption: "Night campfire glowing in the hills.",
         },
@@ -319,20 +312,33 @@
             category: "videos",
             caption: "Wooden mountain pavilion in a grassy clearing.",
         },
-
+        {
+            type: "video",
+            src: rootPrefix + "assets/videos/gallery/trackvista-reel-11.mp4",
+            poster: rootPrefix + "assets/images/himachal/himachal-11.jpg",
+            category: "videos",
+            caption: "Himachal mountain scenery and field moments.",
+        },
+        {
+            type: "video",
+            src: rootPrefix + "assets/videos/gallery/trackvista-reel-12.mp4",
+            poster: rootPrefix + "assets/images/himachal/himachal-12.jpg",
+            category: "videos",
+            caption: "Himachal landscapes from the Track Vista gallery.",
+        },
         {
             type: "video",
             src: rootPrefix + "assets/videos/Kalga/Kalga.mp4",
             poster: rootPrefix + "assets/images/Kalga/Kalga_1.jpg",
             category: "videos",
-            caption: "Snowy yard and camp shelter in Kalga.",
+            caption: "Snowy mountain scenery from Kalga.",
         },
         {
             type: "video",
             src: rootPrefix + "assets/videos/Kalga/Kalgavalley.mp4",
             poster: rootPrefix + "assets/images/Kalga/Kalga_3.jpg",
             category: "videos",
-            caption: "Pan across snow-covered prayer flags and Kalga valley.",
+            caption: "Snow-covered Kalga valley.",
         },
     ];
 
@@ -445,6 +451,20 @@
         });
     }
 
+    function initImageFallbacks() {
+        document.querySelectorAll("img[data-image-fallback]").forEach(function (img) {
+            function useFallback() {
+                if (img.dataset.fallbackApplied) return;
+                console.warn("Event image could not be loaded: " + (img.currentSrc || img.src) + ". Using fallback image: " + img.dataset.imageFallback);
+                img.dataset.fallbackApplied = "true";
+                img.src = img.dataset.imageFallback;
+            }
+
+            img.addEventListener("error", useFallback);
+            if (img.complete && img.naturalWidth === 0) useFallback();
+        });
+    }
+
     function renderInclusions() {
         var host = document.getElementById("inclusions");
         if (!host) return;
@@ -465,24 +485,95 @@
         var lbCap = document.getElementById("gallery-lightbox-caption");
         var lbClose = lightbox ? lightbox.querySelector(".gallery-lightbox-close") : null;
         var soundBtn = document.getElementById("gallery-sound-toggle");
+        var previewObserver = typeof window.IntersectionObserver === "function" ?
+            new IntersectionObserver(function (entries) {
+                entries.forEach(function (entry) {
+                    var video = entry.target;
+                    if (!entry.isIntersecting) {
+                        if (video.dataset.previewActive === "true") {
+                            video.dataset.previewActive = "false";
+                            video.pause();
+                            if (video.readyState > 0) video.currentTime = 0;
+                        }
+                        return;
+                    }
+                    if (video.dataset.previewDisabled === "true" || video.dataset.previewActive === "true") return;
+
+                    video.muted = true;
+                    video.playsInline = true;
+                    video.setAttribute("muted", "");
+                    video.setAttribute("playsinline", "");
+                    video.dataset.previewActive = "true";
+                    if (video.readyState > 0) video.currentTime = 0;
+                    var previewPromise = video.play();
+                    if (previewPromise && typeof previewPromise.catch === "function") {
+                        previewPromise.catch(function (error) {
+                            video.dataset.previewActive = "false";
+                            if (error.name === "AbortError") return;
+                            video.dataset.previewDisabled = "true";
+                            if (error.name !== "NotAllowedError") {
+                                console.warn("Gallery video preview could not start:", video.currentSrc || video.src, error);
+                            }
+                        });
+                    }
+                });
+            }, { threshold: 0.25 }) : null;
+
+        function disableVideoPreview(video) {
+            video.dataset.previewDisabled = "true";
+            video.dataset.previewActive = "false";
+        }
+
+        function prepareGalleryVideo(video) {
+            video.controls = true;
+            video.muted = true;
+            video.playsInline = true;
+            video.setAttribute("muted", "");
+            video.setAttribute("playsinline", "");
+            video.setAttribute("preload", "metadata");
+            video.addEventListener("timeupdate", function () {
+                if (video.dataset.previewActive === "true" && video.currentTime >= 5) {
+                    video.currentTime = 0;
+                }
+            });
+            video.addEventListener("play", function () {
+                if (video.dataset.previewActive !== "true") disableVideoPreview(video);
+            });
+            video.addEventListener("pause", function () {
+                if (video.dataset.previewActive === "true") disableVideoPreview(video);
+            });
+            video.addEventListener("webkitbeginfullscreen", function () {
+                disableVideoPreview(video);
+            });
+            if (previewObserver) previewObserver.observe(video);
+        }
+
+        document.addEventListener("fullscreenchange", function () {
+            var fullscreenVideo = document.fullscreenElement;
+            if (fullscreenVideo && grid.contains(fullscreenVideo)) disableVideoPreview(fullscreenVideo);
+        });
 
         function openLightbox(item) {
             if (!lightbox || !lbImg || !lbVid) return;
             if (lbCap) lbCap.textContent = item.caption;
+            var playLightboxVideo = false;
             if (item.type === "video") {
                 lbImg.hidden = true;
                 lbVid.hidden = false;
                 lbVid.src = item.src;
                 lbVid.poster = item.poster || "";
                 lbVid.muted = true;
+                lbVid.playsInline = true;
+                lbVid.controls = true;
                 lbVid.setAttribute("playsinline", "");
                 lbVid.setAttribute("preload", "metadata");
+                lbVid.dataset.previewActive = "false";
                 if (soundBtn) {
                     soundBtn.hidden = false;
                     soundBtn.textContent = "Turn sound on";
                     soundBtn.setAttribute("aria-pressed", "false");
                 }
-                lbVid.play().catch(function () { });
+                playLightboxVideo = true;
             } else {
                 lbVid.pause();
                 lbVid.removeAttribute("src");
@@ -493,6 +584,16 @@
                 if (soundBtn) soundBtn.hidden = true;
             }
             if (typeof lightbox.showModal === "function") lightbox.showModal();
+            if (playLightboxVideo) {
+                var lightboxPromise = lbVid.play();
+                if (lightboxPromise && typeof lightboxPromise.catch === "function") {
+                    lightboxPromise.catch(function (error) {
+                        if (error.name !== "NotAllowedError" && error.name !== "AbortError") {
+                            console.warn("Gallery video playback could not start:", lbVid.currentSrc || lbVid.src, error);
+                        }
+                    });
+                }
+            }
         }
 
         function render(filter) {
@@ -502,20 +603,32 @@
                 if (filter === "kalga") return item.src.indexOf("/Kalga/") !== -1;
                 return item.category === filter;
             });
+            grid.querySelectorAll("video").forEach(function (video) {
+                if (previewObserver) previewObserver.unobserve(video);
+                video.pause();
+            });
             grid.innerHTML = "";
             items.forEach(function (item) {
                 var card = document.createElement("figure");
                 card.className = "gallery-card";
                 if (item.type === "video") {
                     card.innerHTML =
-                        '<video src="' + item.src + '"' + (item.poster ? ' poster="' + item.poster + '"' : '') + ' muted loop playsinline preload="metadata"></video>' +
+                        '<video src="' + item.src + '"' + (item.poster ? ' poster="' + item.poster + '"' : '') + ' controls muted playsinline preload="metadata"></video>' +
                         '<figcaption class="gallery-card-body"><p class="gallery-card-caption">' + item.caption + '</p></figcaption>';
+                    prepareGalleryVideo(card.querySelector("video"));
                 } else {
                     card.innerHTML =
                         '<img src="' + item.src + '" alt="' + item.caption + '" loading="lazy">' +
                         '<figcaption class="gallery-card-body"><p class="gallery-card-caption">' + item.caption + '</p></figcaption>';
                 }
-                card.addEventListener("click", function () { openLightbox(item); });
+                card.addEventListener("click", function (event) {
+                    var clickedVideo = event.target.closest("video");
+                    if (clickedVideo) {
+                        disableVideoPreview(clickedVideo);
+                        return;
+                    }
+                    openLightbox(item);
+                });
                 grid.appendChild(card);
             });
         }
@@ -543,6 +656,9 @@
                     if (typeof lightbox.close === "function") lightbox.close();
                 }
             });
+            lightbox.addEventListener("close", function () {
+                if (lbVid) lbVid.pause();
+            });
         }
         if (soundBtn && lbVid) {
             soundBtn.addEventListener("click", function () {
@@ -561,6 +677,7 @@
         renderFooter();
         renderServicePage();
         wireWhatsAppLinks();
+        initImageFallbacks();
         renderInclusions();
         initGallery();
         hidePreloader();
